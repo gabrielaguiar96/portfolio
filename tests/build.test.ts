@@ -59,7 +59,7 @@ describe('build output', () => {
   })
   it('ships robots, favicon and social images', () => {
     expect(html('robots.txt')).toMatch(/Sitemap: .*\/sitemap\.xml/)
-    for (const f of ['favicon.svg', 'og-en.png', 'og-pt.png']) expect(existsSync(`dist/${f}`), f).toBe(true)
+    for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og-en.png', 'og-pt.png']) expect(existsSync(`dist/${f}`), f).toBe(true)
   })
   it('uses view transitions between chapter logo and case', () => {
     expect(html('en/index.html')).toMatch(/data-astro-transition-scope/)

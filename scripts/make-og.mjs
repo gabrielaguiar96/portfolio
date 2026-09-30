@@ -9,6 +9,7 @@ const copy = {
   en: { eyebrow: 'AI Builder · People Ops background', title: 'I build the software people actually use.' },
   pt: { eyebrow: 'AI Builder · vindo de People Ops', title: 'Eu construo o software que as pessoas realmente usam.' },
 }
+const photo = `data:image/jpeg;base64,${readFileSync(`${root}src/assets/gabriel.jpeg`).toString('base64')}`
 const dots = Array.from({ length: 420 }, (_, i) => {
   const g = Math.PI * (3 - Math.sqrt(5)), y = 1 - (i / 419) * 2, r = Math.sqrt(1 - y * y), z = Math.sin(g * i) * r
   return `<circle cx="${(900 + Math.cos(g * i) * r * 260).toFixed(1)}" cy="${(315 + y * 260).toFixed(1)}" r="${(1 + (z + 1) * 1.3).toFixed(2)}" fill="${i % 4 ? '#dfe4ff' : '#6f7dff'}" opacity="${(0.25 + (z + 1) * 0.35).toFixed(2)}"/>`
@@ -28,9 +29,9 @@ for (const [lang, c] of Object.entries(copy)) {
     .eb i{width:9px;height:9px;border-radius:50%;background:#3ddc97}
     h1{font-family:SG;font-weight:600;font-size:72px;line-height:.95;letter-spacing:-.045em;margin:36px 0 0}
     .me{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600}
-    .mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 200deg,#7c8cff,#fff 40%,#7c8cff);color:#07080c;font:700 16px SG}
+    .mono{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #8b98ff}
   </style></head><body><div class="glow"></div><svg viewBox="0 0 1200 630">${dots}</svg>
-  <div class="in"><span class="eb"><i></i>${c.eyebrow}</span><h1>${c.title}</h1><div class="me"><span class="mono">GA</span>Gabriel Aguiar</div></div></body></html>`)
+  <div class="in"><span class="eb"><i></i>${c.eyebrow}</span><h1>${c.title}</h1><div class="me"><img class="mono" src="${photo}">Gabriel Aguiar</div></div></body></html>`)
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: `${root}public/og-${lang}.png` })
   console.log('og', lang)
