@@ -1,0 +1,56 @@
+---
+import { altLang, href, t, type Lang } from '../i18n'
+import { Image } from 'astro:assets'
+import { site } from '../content/site'
+import me from '../assets/gabriel.jpeg'
+
+interface Props { lang: Lang; path: string; home?: boolean }
+const { lang, path, home = true } = Astro.props
+const other = altLang(lang)
+const anchor = (id: string) => (home ? `#${id}` : `${href(lang)}#${id}`)
+---
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href={href(lang)} aria-label={site.shortName}>
+      <Image class="mono" src={me} alt="" width={34} height={34} densities={[1, 2]} loading="eager" />
+      <span class="brand-name">{site.shortName}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href={anchor('work')}>{t(site.ui.nav.work, lang)}</a></li>
+        <li><a href={anchor('about')}>{t(site.ui.nav.about, lang)}</a></li>
+        <li><a href={anchor('contact')}>{t(site.ui.nav.contact, lang)}</a></li>
+      </ul>
+    </nav>
+    <a class="lang" href={href(other, path)} hreflang={other === 'pt' ? 'pt-BR' : 'en'} lang={other === 'pt' ? 'pt-BR' : 'en'} aria-label={t(site.ui.switchLang, lang)}>
+      <span class:list={[{ on: lang === 'en' }]}>EN</span><span class="sep">/</span><span class:list={[{ on: lang === 'pt' }]}>PT</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; padding: 14px var(--gutter); pointer-events: none; }
+  .nav-inner {
+    pointer-events: auto; max-width: 1360px; margin-inline: auto; display: flex; align-items: center; gap: 24px;
+    padding: 8px 10px 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgb(10 11 16 / 0.55); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+  .brand :global(.mono) { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--chapter); transition: box-shadow 0.8s var(--ease); }
+  nav { margin-left: auto; }
+  nav ul { display: flex; gap: 4px; }
+  nav a, .lang { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; text-decoration: none; color: var(--fg-2); font-size: var(--step--1); transition: color 0.2s, background 0.2s; }
+  nav a:hover, .lang:hover { color: var(--fg); background: rgb(255 255 255 / 0.06); }
+  .lang { gap: 4px; font-weight: 600; letter-spacing: 0.06em; border: 1px solid var(--line); }
+  .lang .on { color: var(--fg); }
+  .lang .sep { opacity: 0.35; }
+  @media (max-width: 720px) {
+    .brand-name { display: none; }
+    nav a { padding: 0 10px; }
+    .nav-inner { gap: 8px; }
+  }
+  @media (max-width: 400px) {
+    nav a { padding: 0 8px; font-size: 0.8rem; }
+    .lang { padding: 0 10px; }
+  }
+</style>

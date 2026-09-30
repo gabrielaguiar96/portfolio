@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/inter'
+import '@fontsource-variable/space-grotesk'
+import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url'
+import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import '../styles/tokens.css'
+import '../styles/global.css'
+import { ClientRouter } from 'astro:transitions'
+import { href, htmlLang, t, type Lang } from '../i18n'
+import { site } from '../content/site'
+
+interface Props {
+  lang: Lang
+  title: string
+  description: string
+  /** Path without the language prefix, e.g. '' or 'work/linea'. */
+  path: string
+  ogImage?: string
+  /** Inline CSS custom properties for pages with their own palette. */
+  theme?: string
+}
+const { lang, title, description, path, ogImage = `/og-${lang}.png`, theme } = Astro.props
+const origin = Astro.site?.origin ?? ''
+const url = (l: Lang) => origin + href(l, path)
+---
+<!doctype html>
+<html lang={htmlLang(lang)} data-motion="lite" style={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07080c" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url(lang)} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="pt-BR" href={url('pt')} />
+    <link rel="alternate" hreflang="x-default" href={url('en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={origin + ogImage} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(site.ui.skip, lang)}</a>
+    <slot />
+    <script>
+      import '../scripts/boot'
+    </script>
+  </body>
+</html>

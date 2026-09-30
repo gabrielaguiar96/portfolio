@@ -1,0 +1,33 @@
+---
+// Static stand-in for the WebGL scene: shown until the scene is ready, and forever in lite mode.
+const dots = Array.from({ length: 220 }, (_, i) => {
+  const golden = Math.PI * (3 - Math.sqrt(5))
+  const y = 1 - (i / 219) * 2
+  const r = Math.sqrt(1 - y * y)
+  const th = golden * i
+  const x = Math.cos(th) * r
+  const z = Math.sin(th) * r
+  return { cx: 500 + x * 330, cy: 500 + y * 330, r: 1.2 + (z + 1) * 1.4, o: 0.25 + (z + 1) * 0.35 }
+})
+---
+<div class="hero-poster" aria-hidden="true">
+  <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="hp-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#7c8cff" stop-opacity="0.35" />
+        <stop offset="0.6" stop-color="#7c8cff" stop-opacity="0.06" />
+        <stop offset="1" stop-color="#7c8cff" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle cx="500" cy="500" r="480" fill="url(#hp-glow)" />
+    <g class="spin">{dots.map(d => <circle cx={d.cx.toFixed(1)} cy={d.cy.toFixed(1)} r={d.r.toFixed(2)} fill="#dfe4ff" opacity={d.o.toFixed(2)} />)}</g>
+  </svg>
+</div>
+
+<style>
+  .hero-poster { position: absolute; inset: 0 0 auto; height: 100svh; display: grid; place-items: center; transition: opacity 1.2s var(--ease); }
+  .hero-poster svg { width: min(120vh, 110vw); height: auto; opacity: 0.9; transform: translateX(24%) scale(0.92); }
+  .spin { transform-box: view-box; transform-origin: 50% 50%; animation: spin 80s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 900px) { .hero-poster svg { transform: translateY(-12%); opacity: 0.55; } }
+</style>

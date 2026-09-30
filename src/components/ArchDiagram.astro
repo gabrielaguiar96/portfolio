@@ -1,0 +1,63 @@
+---
+import type { Arch } from '../content/types'
+
+interface Props { arch: Arch; label: string }
+const { arch, label } = Astro.props
+const W = 150
+const H = 44
+const byId = new Map(arch.nodes.map(n => [n.id, n]))
+const paths = arch.edges.map(([a, b], i) => {
+  const from = byId.get(a)!
+  const to = byId.get(b)!
+  const horizontal = Math.abs(to.x - from.x) >= Math.abs(to.y - from.y)
+  const d = horizontal
+    ? `M${from.x + Math.sign(to.x - from.x) * (W / 2)} ${from.y} C${(from.x + to.x) / 2} ${from.y}, ${(from.x + to.x) / 2} ${to.y}, ${to.x - Math.sign(to.x - from.x) * (W / 2)} ${to.y}`
+    : `M${from.x} ${from.y + Math.sign(to.y - from.y) * (H / 2)} C${from.x} ${(from.y + to.y) / 2}, ${to.x} ${(from.y + to.y) / 2}, ${to.x} ${to.y - Math.sign(to.y - from.y) * (H / 2)}`
+  return { id: `e-${a}-${b}-${i}`, d, dur: 2.4 + (i % 3) * 0.6 }
+})
+const aria = `${label}: ${arch.nodes.map(n => n.label).join(', ')}`
+const flows = arch.edges.map(([x, y]) => [byId.get(x)!.label, byId.get(y)!.label])
+---
+<figure class="arch">
+  <svg viewBox="0 0 800 420" role="img" aria-label={aria}>
+    <defs>
+      <linearGradient id="arch-edge" x1="0" x2="1">
+        <stop offset="0" stop-color="var(--chapter)" stop-opacity="0.15" />
+        <stop offset="1" stop-color="var(--chapter)" stop-opacity="0.7" />
+      </linearGradient>
+    </defs>
+    {paths.map(p => <path id={p.id} class="edge" d={p.d} />)}
+    {paths.map(p => (
+      <circle class="flow" r="3.2">
+        <animateMotion dur={`${p.dur}s`} repeatCount="indefinite" rotate="auto"><mpath href={`#${p.id}`} /></animateMotion>
+      </circle>
+    ))}
+    {arch.nodes.map(n => (
+      <g class="node" transform={`translate(${n.x - W / 2} ${n.y - H / 2})`}>
+        <rect width={W} height={H} rx="12" />
+        <text x={W / 2} y={H / 2 + 5} text-anchor="middle">{n.label}</text>
+      </g>
+    ))}
+  </svg>
+  <ol class="flows" aria-label={label}>
+    {flows.map(([x, y]) => <li><span>{x}</span><span class="to">→</span><span>{y}</span></li>)}
+  </ol>
+</figure>
+
+<style>
+  .arch { border: 1px solid var(--line); border-radius: var(--radius); background: rgb(0 0 0 / 0.25); padding: clamp(14px, 3vw, 32px); }
+  svg { width: 100%; height: auto; }
+  .flows { display: none; }
+  @media (max-width: 640px) {
+    svg { display: none; }
+    .flows { display: grid; gap: 8px; }
+    .flows li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.9rem; }
+    .flows span:not(.to) { padding: 6px 12px; border-radius: 10px; background: #0d0f15; border: 1px solid color-mix(in oklab, var(--chapter) 60%, #fff 10%); }
+    .flows .to { color: var(--chapter); }
+  }
+  .edge { fill: none; stroke: url(#arch-edge); stroke-width: 1.6; stroke-dasharray: 4 5; }
+  .flow { fill: var(--chapter-2, #fff); filter: drop-shadow(0 0 6px var(--chapter)); }
+  :global(html:not([data-motion='full'])) .flow { display: none; }
+  .node rect { fill: #0d0f15; stroke: color-mix(in oklab, var(--chapter) 60%, #fff 10%); stroke-width: 1.2; }
+  .node text { fill: var(--fg); font: 500 14px var(--font-body); }
+</style>

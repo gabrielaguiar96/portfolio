@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Gabriel Aguiar Fernandes — CV</title>
+<style>
+  @font-face { font-family: 'SG'; src: url('../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 300 700; }
+  @font-face { font-family: 'IN'; src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 0; }
+  :root { --bg: #08090d; --fg: #f3f5fa; --fg2: #b4bacb; --fg3: #7c8397; --line: rgb(255 255 255 / .1); --accent: #8b98ff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { font: 400 10.4px/1.55 'IN', system-ui, sans-serif; color: var(--fg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; padding: 15mm 15mm 12mm; display: flex; flex-direction: column; page-break-after: always; background: radial-gradient(90% 45% at 100% 0%, #161c3d 0%, transparent 70%), var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  .label { font: 600 7.6px/1 'IN'; letter-spacing: .18em; text-transform: uppercase; color: var(--fg3); }
+  h1, h2, h3 { font-family: 'SG', 'IN', sans-serif; font-weight: 600; letter-spacing: -0.03em; }
+
+  /* Header */
+  .sphere { position: absolute; right: -30mm; top: -34mm; width: 120mm; height: 120mm; pointer-events: none; }
+  header { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 6mm; align-items: center; }
+  .me { width: 20mm; height: 20mm; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+  .name { font-size: 27px; line-height: 1; }
+  .role { margin-top: 5px; font-size: 11px; color: var(--fg2); }
+  .contact { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 9.6px; color: var(--fg2); }
+  .contact a { color: var(--fg); border-bottom: 1px solid rgb(139 152 255 / .45); }
+  .qr { display: grid; justify-items: center; gap: 4px; }
+  .qr div { width: 22mm; background: #fff; padding: 5px; border-radius: 8px; }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .qr span { font-size: 7.4px; color: var(--fg3); }
+
+  .intro { position: relative; margin-top: 9mm; display: grid; gap: 10px; }
+  .headline { font-size: 26px; line-height: 1.05; max-width: 20ch; color: #fff; font-family: 'SG'; font-weight: 600; letter-spacing: -0.04em; }
+  .summary { font-size: 11.2px; line-height: 1.6; color: #d3d8e4; max-width: 150mm; }
+
+  .stats { margin-top: 8mm; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats div { padding: 10px 0; }
+  .stats div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+  .stats b { display: block; font: 600 22px/1 'SG'; letter-spacing: -0.03em; }
+  .stats span { display: block; margin-top: 4px; font-size: 8.8px; color: var(--fg2); line-height: 1.35; max-width: 34mm; }
+
+  /* Projects */
+  .section { margin-top: 11mm; display: flex; align-items: baseline; justify-content: space-between; }
+  .section h2 { font-size: 15px; }
+  .project { --c: var(--accent); margin-top: 10mm; display: grid; grid-template-columns: 88mm 1fr; gap: 7mm; align-items: center; }
+  .project.flip { grid-template-columns: 1fr 88mm; }
+  .project.flip .visual { order: 2; }
+  .visual { position: relative; height: 60mm; border-radius: 12px; overflow: hidden; background: var(--vbg, #0b0d14); }
+  .visual img.full { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .fan { position: absolute; inset: 0; }
+  .fan img { position: absolute; top: 50%; left: 50%; width: 30mm; border-radius: 7px; border: 1px solid #3a4160; }
+  .fan img:nth-child(1) { transform: translate(-128%, -47%) rotate(-7deg) scale(.9); }
+  .fan img:nth-child(2) { z-index: 2; transform: translate(-50%, -50%); }
+  .fan img:nth-child(3) { transform: translate(28%, -47%) rotate(7deg) scale(.9); }
+  .text .head { display: flex; align-items: center; gap: 10px; }
+  .text h3 { font-size: 17px; line-height: 1; }
+  .status { font-size: 7.6px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); display: inline-flex; align-items: center; gap: 5px; }
+  .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--dot, #3ddc97); }
+  .pitch { margin-top: 6px; font-size: 11px; line-height: 1.45; color: #e3e7f0; }
+  .text ul { margin-top: 7px; list-style: none; display: grid; gap: 4px; }
+  .text li { position: relative; padding-left: 12px; font-size: 9.9px; line-height: 1.45; color: var(--fg2); }
+  .text li::before { content: ''; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; border-radius: 1.5px; background: var(--c); }
+  .facts { margin-top: 8px; font-size: 9px; color: var(--fg3); }
+  .facts b { color: var(--fg); font-weight: 600; }
+  .facts a { color: var(--fg); border-bottom: 1px solid var(--c); }
+
+  /* Page 2 */
+  .grid2 { margin-top: 10mm; flex: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 10mm; min-height: 0; padding-top: 7mm; border-top: 1px solid var(--line); }
+  .jobs { display: grid; gap: 5mm; align-content: start; margin-top: 4mm; }
+  .job h3 { font-size: 12.5px; }
+  .job h3 span { color: var(--fg2); font-weight: 500; }
+  .job .when { font-size: 8.8px; color: var(--fg3); margin-top: 2px; }
+  .job p { margin-top: 4px; font-size: 9.9px; color: var(--fg2); line-height: 1.5; }
+  .side { display: grid; gap: 5.5mm; align-content: start; }
+  .side h4 { margin-bottom: 6px; }
+  .side p { font-size: 9.9px; color: var(--fg2); line-height: 1.5; }
+  .side p + p { margin-top: 3px; }
+  .side p b { color: var(--fg); font-weight: 600; }
+  .foot { margin-top: auto; padding-top: 5mm; display: flex; justify-content: space-between; font-size: 7.6px; color: var(--fg3); }
+  .credit { font-size: 7px; color: var(--fg3); margin-top: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page">
+  <svg class="sphere" viewBox="0 0 1000 1000" aria-hidden="true">{{SPHERE}}</svg>
+
+  <header>
+    <img class="me" src="img/me.jpg" alt="Gabriel Aguiar Fernandes" />
+    <div>
+      <h1 class="name">Gabriel Aguiar Fernandes</h1>
+      <div class="role">AI Builder · Product &amp; process automation · People Ops background</div>
+      <div class="contact">
+        <a href="mailto:gabrielaguiar96@gmail.com">gabrielaguiar96@gmail.com</a>
+        <a href="https://www.linkedin.com/in/gabriel-aguiar-fernandes">linkedin.com/in/gabriel-aguiar-fernandes</a>
+        <a href="https://gabrielaguiar.pages.dev">gabrielaguiar.pages.dev</a>
+        <span>Fortaleza, Brazil · UTC-3 · Remote</span>
+      </div>
+    </div>
+    <a class="qr" href="https://gabrielaguiar.pages.dev"><div>{{QR}}</div><span>Portfolio</span></a>
+  </header>
+
+  <div class="intro">
+    <p class="headline">I build the software <span style="color:#aeb8ff">people actually use.</span></p>
+    <p class="summary">Psychologist and HR lead turned builder. Since early 2026 I ship production software with AI coding agents, solo and end to end. Seven years running People Operations taught me to map messy workflows with the people who live them. Now I turn those maps into systems used every day.</p>
+  </div>
+
+  <div class="stats">
+    <div><b>4</b><span>products in daily use, built solo</span></div>
+    <div><b>15</b><span>clinic units running on by-evuli</span></div>
+    <div><b>25+</b><span>integrations: payments, WhatsApp, Slack, LLMs</span></div>
+    <div><b>7 yrs</b><span>People Ops in companies scaling 30 → 200+</span></div>
+  </div>
+
+  <div class="section"><h2>Selected work</h2><span class="label">Designed, built and run by me</span></div>
+
+  <article class="project" style="--c:#3d7bff">
+    <div class="visual"><img class="full" src="img/evuli-crm.jpg" alt="by-evuli CRM with AI-suggested WhatsApp reply" /></div>
+    <div class="text">
+      <div class="head"><h3>by-evuli</h3><span class="status">Live · client</span></div>
+      <p class="pitch">The operating system of a clinic franchise network: onboarding, hiring, CRM, WhatsApp, finance and reports in one product.</p>
+      <ul>
+        <li>Replaced a spreadsheet CRM with one WhatsApp-integrated system.</li>
+        <li>AI suggests replies, scores deals and plans the next step.</li>
+        <li>Each clinic's data isolated in the database; payments and invoices built in.</li>
+      </ul>
+      <p class="facts"><b>15</b> units · <b>370+</b> migrations · <a href="https://byevuli.com.br">byevuli.com.br</a></p>
+    </div>
+  </article>
+
+  <article class="project flip" style="--c:#7d95ff">
+    <div class="visual" style="--vbg: radial-gradient(120% 120% at 50% 30%, #2b3670 0%, #12162a 55%, #0b0d14 100%)"><div class="fan"><img src="img/linea-instrumental.jpg" alt="" /><img src="img/linea-mode-col.jpg" alt="Linea synced lyrics" /><img src="img/linea-queue.jpg" alt="" /></div></div>
+    <div class="text">
+      <div class="head"><h3>Linea</h3><span class="status" style="--dot:#8fa2ff">Private beta · own product</span></div>
+      <p class="pitch">A native desktop app that shows synced lyrics for whatever you're playing, on macOS and Windows.</p>
+      <ul>
+        <li>Rust core with native overlays: Swift on macOS, DirectComposition on Windows.</li>
+        <li>On-device speech recognition times every word; no audio leaves the machine.</li>
+        <li>Beta pipeline with update control and automated QA.</li>
+      </ul>
+      <p class="facts"><b>67k</b> lines of Rust · <b>2</b> native hosts · <b>5</b> lyric sources</p>
+    </div>
+  </article>
+
+  <div class="foot"><span>Gabriel Aguiar Fernandes</span><span>1 / 2</span></div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+  <article class="project" style="--c:#e2408a; margin-top: 0">
+    <div class="visual"><img class="full" src="img/moveup.jpg" alt="MoveUp People dashboard (anonymized)" /></div>
+    <div class="text">
+      <div class="head"><h3>MoveUp People</h3><span class="status" style="--dot:#ffc657">Internal · daily use</span></div>
+      <p class="pitch">A complete HR platform, hiring to offboarding, built by the People Ops lead who used it every day.</p>
+      <ul>
+        <li>Mapped each HR workflow, redesigned it, then built it.</li>
+        <li>AI candidate scoring and CV analysis; Slack and DocuSign built in.</li>
+        <li>Replaced paid tools for a fully remote company of up to 200+ people.</li>
+      </ul>
+      <p class="facts"><b>105</b> pages · <b>644</b> API routes · <b>324</b> migrations</p>
+    </div>
+  </article>
+
+  <article class="project flip" style="--c:#e8353c">
+    <div class="visual"><img class="full" src="img/souleao.jpg" alt="Sou Leão home page" /></div>
+    <div class="text">
+      <div class="head"><h3>Sou Leão</h3><span class="status">Live · public</span></div>
+      <p class="pitch">An AI-run newsroom for Fortaleza Esporte Clube fans: news, live matches and stats, around the clock.</p>
+      <ul>
+        <li>Finds the news, writes it, fact-checks it and publishes on its own.</li>
+        <li>Live match pages refresh every minute.</li>
+        <li>Picks cheaper or stronger models per task to keep costs low.</li>
+      </ul>
+      <p class="facts"><b>14</b> scheduled jobs · <a href="https://www.souleao.com.br">souleao.com.br</a></p>
+    </div>
+  </article>
+
+  <div class="grid2">
+    <div>
+      <span class="label">Experience</span>
+      <div class="jobs">
+        <div class="job"><h3>AI Builder <span>· Independent</span></h3><div class="when">Jan 2026 — now</div>
+          <p>Building and running by-evuli (client), Sou Leão and Linea with AI coding agents, automated tests and zero-downtime deploys.</p></div>
+        <div class="job"><h3>People Operations Specialist <span>· MoveUp Media</span></h3><div class="when">Mar 2025 — Sep 2026 · Remote, international</div>
+          <p>Ran People Ops alone through growth (~50 → 200+) and restructuring (~65). Built MoveUp People and internal AI tools along the way.</p></div>
+        <div class="job"><h3>Talent Engagement Specialist <span>· Diageo</span></h3><div class="when">May 2024 — Feb 2025 · Brazil &amp; LatAm</div>
+          <p>Hundreds of hires across five countries, 1–2 week time-to-hire.</p></div>
+        <div class="job"><h3>HR Manager <span>· Odds Scanner</span></h3><div class="when">Nov 2021 — May 2024 · Malta, remote</div>
+          <p>First People hire at 30 employees; built every process as the company grew to 200+.</p></div>
+      </div>
+    </div>
+    <div class="side">
+      <div><h4 class="label">Skills</h4>
+        <p><b>AI:</b> Claude Code, Codex, Cursor, agents, LLM integration, model routing and cost.</p>
+        <p><b>Product:</b> TypeScript, React, Next.js, Postgres, Supabase, Rust, Swift.</p>
+        <p><b>Delivery:</b> Cloudflare, Docker, GitHub Actions, Playwright.</p>
+        <p><b>Process:</b> workflow mapping and redesign with stakeholders.</p></div>
+      <div><h4 class="label">Education</h4>
+        <p><b>MBA, People Management</b> · UNIFOR, 2022</p>
+        <p><b>B.Sc. Psychology</b> · UNIFOR, 2019</p></div>
+      <div><h4 class="label">Languages</h4>
+        <p><b>Portuguese</b> native · <b>English</b> fluent</p></div>
+      <div><h4 class="label">Also built</h4>
+        <p>MoveUp League (Slack engagement game) · MoveUp Arcade (sports mini-games) · RadarVaga (hiring-experience reviews)</p></div>
+    </div>
+  </div>
+
+  <p class="credit">Linea screens: music and artwork by Josh Woodward (joshwoodward.com), CC BY 4.0, artwork cropped. MoveUp People screen uses anonymized data.</p>
+  <div class="foot" style="padding-top:3mm"><span>Gabriel Aguiar Fernandes</span><span>2 / 2</span></div>
+</section>
+</body>
+</html>

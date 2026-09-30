@@ -1,0 +1,179 @@
+---
+import { Picture } from 'astro:assets'
+import Base from '../../../layouts/Base.astro'
+import Nav from '../../../components/Nav.astro'
+import Footer from '../../../components/Footer.astro'
+import StatusBadge from '../../../components/StatusBadge.astro'
+import Metrics from '../../../components/Metrics.astro'
+import StackChips from '../../../components/StackChips.astro'
+import Mockup from '../../../components/Mockup.astro'
+import ArchDiagram from '../../../components/ArchDiagram.astro'
+import { LANGS, href, t, type Lang } from '../../../i18n'
+import { featured } from '../../../content/projects'
+import { site } from '../../../content/site'
+import type { Project } from '../../../content/types'
+import { buttonColor } from '../../../scripts/color'
+import { screenImage } from '../../../content/screens'
+
+export function getStaticPaths() {
+  return LANGS.flatMap(lang => featured.map(project => ({ params: { lang, slug: project.slug }, props: { project } })))
+}
+interface Props { project: Project }
+const { project: p } = Astro.props
+const lang = Astro.params.lang as Lang
+const next = featured[(featured.indexOf(p) + 1) % featured.length]
+const portrait = p.screens.length > 0 && screenImage(p.screens[0], lang).height > screenImage(p.screens[0], lang).width
+// Landscape screens: hero shows the first, gallery the rest. Portrait (fan) screens: the fan shows three, gallery shows all.
+const gallery = (portrait ? p.screens : p.screens.slice(1)).map(s => ({ img: screenImage(s, lang), alt: t(s.alt, lang) }))
+const theme = `--chapter:${p.palette.accent};--chapter-2:${p.palette.accent2};--chapter-bg:${p.palette.bg};--btn:${buttonColor(p.palette.accent)}`
+---
+<Base lang={lang} title={`${p.name} — ${site.shortName}`} description={t(p.pitch, lang)} path={`work/${p.slug}`} theme={theme}>
+  <Nav lang={lang} path={`work/${p.slug}`} home={false} />
+  <main id="main" class="case">
+    <header class="case-hero wrap">
+      <a class="back" href={`${href(lang)}#work-${p.slug}`}><span aria-hidden="true">←</span> {t(site.ui.back, lang)}</a>
+      <div class="meta">
+        <StatusBadge status={p.status} lang={lang} />
+        <span>{t(p.role, lang)}</span>
+        <span>{t(p.period, lang)}</span>
+      </div>
+      <h1><img src={p.logoOnDark ?? p.logo} alt="" height="44" transition:name={`logo-${p.slug}`} /><span class="visually-hidden">{p.name}</span></h1>
+      <p class="pitch">{t(p.pitch, lang)}</p>
+      <p class="summary">{t(p.summary, lang)}</p>
+      <div class="actions">
+        {p.cta ? (
+          <a class="btn primary" href={p.cta.url} target="_blank" rel="noopener">{t(p.cta.label, lang)} <span aria-hidden="true">↗</span></a>
+        ) : p.comingSoon ? (
+          <span class="btn soon">{t(site.ui.comingSoon, lang)}</span>
+        ) : null}
+      </div>
+    </header>
+
+    <section class="wrap media"><Mockup project={p} lang={lang} eager limit={portrait ? 3 : 1} /></section>
+
+    <section class="wrap two">
+      <div>
+        <p class="eyebrow">{t(site.ui.problem, lang)}</p>
+        <p class="big">{t(p.problem, lang)}</p>
+      </div>
+      <div>
+        <p class="eyebrow">{t(site.ui.solution, lang)}</p>
+        <p class="big">{t(p.solution, lang)}</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <Metrics metrics={p.metrics} lang={lang} size="lg" />
+    </section>
+
+    <section class="wrap" aria-labelledby="hl">
+      <h2 id="hl" class="eyebrow">{t(site.ui.highlights, lang)}</h2>
+      <ol class="highlights">
+        {t(p.highlights, lang).map((h, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><p>{h}</p></li>)}
+      </ol>
+    </section>
+
+    {p.video && (
+      <section class="wrap" aria-labelledby="vid">
+        <h2 id="vid" class="eyebrow">{t(p.video.title, lang)}</h2>
+        <figure class="video">
+          <video autoplay muted loop playsinline preload="none" poster={p.video.poster} width="1280" height="720">
+            <source src={p.video.webm} type="video/webm" />
+            <source src={p.video.mp4} type="video/mp4" />
+          </video>
+          <figcaption>
+            <span>{t(p.video.caption, lang)}</span>
+            <small>{t(p.video.credit, lang)}</small>
+          </figcaption>
+        </figure>
+        <script is:inline>
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+            document.querySelectorAll('.video video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true })
+        </script>
+      </section>
+    )}
+
+    <section class="wrap" aria-labelledby="arch">
+      <h2 id="arch" class="eyebrow">{t(site.ui.architecture, lang)}</h2>
+      <ArchDiagram arch={p.arch} label={t(site.ui.architecture, lang)} />
+    </section>
+
+    {gallery.length > 0 && (
+      <section class="wrap" aria-labelledby="gal">
+        <h2 id="gal" class="eyebrow">{t(site.ui.gallery, lang)}</h2>
+        <div class:list={['gallery', { portrait }]}>
+          {gallery.map(g => (
+            <figure>
+              <Picture src={g.img} alt={g.alt} formats={['avif', 'webp']} widths={[640, 1024, 1600]} sizes="(min-width: 1000px) 50vw, 92vw" loading="lazy" />
+              <figcaption>{g.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="wrap two">
+      <div>
+        <h2 class="eyebrow">{t(site.ui.stack, lang)}</h2>
+        <StackChips items={p.stack} label={t(site.ui.stack, lang)} />
+      </div>
+      {p.integrations && (
+        <div>
+          <h2 class="eyebrow">{t(site.ui.integrations, lang)}</h2>
+          <StackChips items={p.integrations} label={t(site.ui.integrations, lang)} />
+        </div>
+      )}
+    </section>
+
+    <a class="next wrap" href={href(lang, `work/${next.slug}`)} style={`--n:${next.palette.accent}`}>
+      <span class="eyebrow">{t(site.ui.next, lang)}</span>
+      <span class="next-name">{next.name} <span aria-hidden="true">→</span></span>
+    </a>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .case { display: grid; gap: clamp(44px, 8svh, 104px); padding-top: max(104px, 13svh); }
+  .case > *, .two > * { min-width: 0; }
+  .case-hero { display: grid; gap: 22px; }
+  .back { justify-self: start; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; color: var(--fg-2); text-decoration: none; }
+  .back:hover { color: var(--fg); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; color: var(--fg-2); font-size: var(--step--1); }
+  h1 img { height: clamp(32px, 4vw, 52px); width: auto; }
+  .pitch { font: 600 var(--step-4) / 1 var(--font-display); letter-spacing: -0.04em; max-width: 20ch; text-wrap: balance; }
+  .summary { color: var(--fg-2); font-size: var(--step-1); max-width: 62ch; }
+  .actions { display: flex; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18); text-decoration: none; font-weight: 500; }
+  .btn.primary { background: var(--btn); border-color: transparent; color: #fff; }
+  .btn.soon { color: var(--fg-2); border-style: dashed; }
+  .media { max-width: 1180px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); }
+  .two .eyebrow { margin-bottom: 16px; }
+  .big { font-size: var(--step-1); line-height: 1.5; }
+  .highlights { margin-top: 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .highlights li { display: grid; gap: 14px; padding: clamp(20px, 3vw, 36px); background: color-mix(in oklab, var(--chapter-bg) 80%, #000); }
+  .highlights .n { font: 600 var(--step-2) / 1 var(--font-display); color: var(--chapter); }
+  .highlights p { font-size: var(--step-1); line-height: 1.45; }
+  section > h2.eyebrow { margin-bottom: 20px; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .video { display: grid; gap: 12px; }
+  .video video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 1px solid var(--line); background: #000; box-shadow: 0 40px 100px -40px var(--chapter); }
+  .video figcaption { display: grid; gap: 6px; color: var(--fg-2); }
+  .video small { font-size: 0.75rem; opacity: 0.8; }
+  .gallery.portrait { grid-template-columns: repeat(4, 1fr); }
+  .gallery figure { display: grid; gap: 10px; align-content: start; }
+  .gallery :global(img) { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  figcaption { color: var(--fg-2); font-size: var(--step--1); }
+  .next { display: grid; gap: 10px; padding-block: var(--section-y); text-decoration: none; border-top: 1px solid var(--line); }
+  .next-name { font: 600 var(--step-6) / 0.95 var(--font-display); letter-spacing: -0.05em; transition: color 0.4s var(--ease); }
+  .next:hover .next-name { color: var(--n); }
+  @media (max-width: 800px) {
+    .two, .highlights, .gallery { grid-template-columns: 1fr; }
+    .video { display: grid; gap: 12px; }
+  .video video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 1px solid var(--line); background: #000; box-shadow: 0 40px 100px -40px var(--chapter); }
+  .video figcaption { display: grid; gap: 6px; color: var(--fg-2); }
+  .video small { font-size: 0.75rem; opacity: 0.8; }
+  .gallery.portrait { grid-template-columns: 1fr 1fr; }
+  }
+</style>

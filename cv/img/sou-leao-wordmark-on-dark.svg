@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" role="img" aria-labelledby="title desc">
+  <title id="title">Sou Leão</title>
+  <desc id="desc">Wordmark Sou Leão inspirado na arte original, sem o emblema completo</desc>
+  <rect width="980" height="250" fill="none"/>
+  <g transform="translate(26 18) skewX(-8)">
+    <text x="0" y="128" font-family="Arial Black, Impact, Arial, sans-serif" font-size="132" font-weight="900" letter-spacing="-8">
+      <tspan fill="#ffffff">Sou</tspan><tspan dx="34" fill="#d71920">Leão</tspan>
+    </text>
+  </g>
+  <g transform="translate(70 170)">
+    <path d="M0 24 L382 16 L398 42 L0 39 Z" fill="#ffffff"/>
+    <path d="M552 17 L920 8 L892 34 L538 40 Z" fill="#d71920"/>
+    <path d="M425 50 L448 8 L471 50 L501 31 L488 78 L408 78 L395 31 Z" fill="#d5a125"/>
+  </g>
+</svg>

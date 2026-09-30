@@ -1,0 +1,40 @@
+---
+import { t, type Lang } from '../i18n'
+import { secondary } from '../content/projects'
+import { site } from '../content/site'
+import StatusBadge from './StatusBadge.astro'
+import StackChips from './StackChips.astro'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+---
+<section class="also wrap" aria-labelledby="also-title">
+  <p class="eyebrow">{t(site.alsoBuilt.eyebrow, lang)}</p>
+  <h2 id="also-title">{t(site.alsoBuilt.title, lang)}</h2>
+  <ul class="grid">
+    {secondary.map(p => (
+      <li class="card" style={`--a:${p.accent}`}>
+        <div class="top">
+          <h3>{p.name}</h3>
+          <StatusBadge status={p.status} lang={lang} />
+        </div>
+        <p>{t(p.pitch, lang)}</p>
+        <StackChips items={p.stack} label={t(site.ui.stack, lang)} />
+        {p.url && <a class="link" href={p.url} target="_blank" rel="noopener">{t(site.ui.visit, lang)} <span aria-hidden="true">↗</span><span class="visually-hidden"> {p.name}</span></a>}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .also { position: relative; z-index: 1; padding-block: calc(var(--section-y) * 1.2) var(--section-y); }
+  h2 { margin-top: 14px; font-size: var(--step-4); max-width: 16ch; }
+  .grid { margin-top: clamp(24px, 4svh, 48px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr)); gap: 14px; }
+  .card { position: relative; display: grid; gap: 14px; align-content: start; padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, color-mix(in oklab, var(--a) 16%, #0c0d12), #0c0d12 60%); overflow: hidden; transition: transform 0.4s var(--ease), border-color 0.4s; }
+  .card::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--a); opacity: 0.8; }
+  .card:hover { transform: translateY(-4px); border-color: color-mix(in oklab, var(--a) 50%, transparent); }
+  .top { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
+  h3 { font-size: var(--step-1); }
+  p { color: var(--fg-2); font-size: 0.95rem; }
+  .link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: var(--a); text-decoration: none; font-weight: 600; }
+</style>

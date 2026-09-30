@@ -1,0 +1,120 @@
+---
+import { Picture } from 'astro:assets'
+import { t, type Lang } from '../i18n'
+import type { Project } from '../content/types'
+import { screenImage } from '../content/screens'
+
+interface Props { project: Project; lang: Lang; eager?: boolean; limit?: number }
+const { project, lang, eager = false, limit = 3 } = Astro.props
+
+const shots = project.screens.slice(0, limit).map(s => ({ img: screenImage(s, lang), alt: t(s.alt, lang), bare: !!s.bare }))
+const bare = shots.length === 1 && shots[0].bare
+const portrait = shots.length > 0 && shots[0].img.height > shots[0].img.width
+const host = project.cta ? new URL(project.cta.url).host : `${project.slug}.app`
+
+// Network constellation for by-evuli (brand composition, no product data).
+const clinics = Array.from({ length: 14 }, (_, i) => {
+  const a = (i / 14) * Math.PI * 2 - Math.PI / 2
+  const r = i % 2 ? 150 : 190
+  return { x: 260 + Math.cos(a) * r, y: 220 + Math.sin(a) * r * 0.78 }
+})
+---
+<figure class:list={['mockup', `mockup-${project.slug}`]} data-depth="0.12">
+  {portrait ? (
+    <div class="fan">
+      {shots.slice(0, 3).map((s, i) => (
+        <div class:list={['pane', `p${i}`]}>
+          <Picture src={s.img} alt={s.alt} formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 1000px) 22vw, 36vw" loading={eager && i === 0 ? 'eager' : 'lazy'} />
+        </div>
+      ))}
+    </div>
+  ) : bare ? (
+    <div class="bare">
+      <Picture src={shots[0].img} alt={shots[0].alt} formats={['avif', 'webp']} widths={[640, 1024, 1600, 2400]} sizes="(min-width: 1000px) 58vw, 92vw" loading={eager ? 'eager' : 'lazy'} />
+    </div>
+  ) : shots.length > 0 ? (
+    <div class="window">
+      <div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>{host}</em></div>
+      <div class="stack">
+        {shots.map((s, i) => (
+          <Picture
+            src={s.img}
+            alt={s.alt}
+            formats={['avif', 'webp']}
+            widths={[640, 1024, 1600]}
+            sizes="(min-width: 1000px) 56vw, 92vw"
+            loading={eager && i === 0 ? 'eager' : 'lazy'}
+            class:list={['shot', { active: i === 0 }]}
+            data-shot={i}
+          />
+        ))}
+      </div>
+    </div>
+  ) : (
+    <div class="net" role="img" aria-label={t({ en: 'A network of clinics connected to one platform', pt: 'Uma rede de clínicas conectadas a uma plataforma' }, lang)}>
+      <svg viewBox="0 0 520 440" aria-hidden="true">
+        <defs>
+          <radialGradient id="net-glow"><stop offset="0" stop-color={project.palette.accent} stop-opacity="0.55" /><stop offset="1" stop-color={project.palette.accent} stop-opacity="0" /></radialGradient>
+        </defs>
+        <circle cx="260" cy="220" r="200" fill="url(#net-glow)" />
+        {clinics.map(c => <line class="edge" x1="260" y1="220" x2={c.x.toFixed(1)} y2={c.y.toFixed(1)} />)}
+        {clinics.map((c, i) => (
+          <g class="node" style={`--d:${i * 90}ms`} transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`}>
+            <circle r="15" />
+            <path d="M-5 0h10M0 -5v10" />
+          </g>
+        ))}
+      </svg>
+      <img class="net-mark" src="/brand/evuli/evuli-mark.png" alt="" width="120" height="120" />
+    </div>
+  )}
+  {project.credit && <figcaption class="credit">{t(project.credit, lang)}</figcaption>}
+</figure>
+
+<style>
+  .mockup { position: relative; perspective: 1400px; }
+  .window {
+    position: relative; border-radius: 14px; overflow: hidden; background: #0b0c10;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    box-shadow: 0 40px 120px -30px color-mix(in oklab, var(--chapter) 70%, transparent), 0 20px 40px -20px rgb(0 0 0 / 0.8);
+    transform: rotateY(-8deg) rotateX(4deg); transform-origin: left center; transition: transform 1s var(--ease);
+  }
+  .mockup:hover .window { transform: rotateY(-3deg) rotateX(2deg); }
+  .bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #15171d; border-bottom: 1px solid rgb(255 255 255 / 0.06); }
+  .bar span { width: 10px; height: 10px; border-radius: 50%; background: #2a2d36; }
+  .bar em { margin-left: 10px; font-style: normal; font-size: 11px; color: #7b8194; }
+  .stack { position: relative; aspect-ratio: 16 / 10; }
+  .stack :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .stack :global(.shot:not(.active)) { opacity: 0; }
+  :global(html[data-motion='full']) .stack :global(img) { transition: opacity 0.8s var(--ease); }
+
+  .bare { filter: drop-shadow(0 40px 60px color-mix(in oklab, var(--chapter) 45%, transparent)); }
+  .bare :global(img) { width: 100%; height: auto; border-radius: 16px; }
+
+  /* Portrait app windows (Linea): a fanned trio */
+  .fan { position: relative; aspect-ratio: 16 / 12; }
+  .fan .pane { position: absolute; top: 50%; left: 50%; width: 36%; aspect-ratio: 1140 / 1800; border-radius: 16px; overflow: hidden; border: 1px solid rgb(255 255 255 / 0.14); background: #0f1115; box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.75), 0 0 60px -20px var(--chapter); transition: transform 0.8s var(--ease); }
+  .fan .pane :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .fan .p0 { z-index: 3; transform: translate(-50%, -50%); }
+  .fan .p1 { z-index: 2; transform: translate(-128%, -46%) rotate(-7deg) scale(0.88); opacity: 0.9; }
+  .fan .p2 { z-index: 2; transform: translate(28%, -46%) rotate(7deg) scale(0.88); opacity: 0.9; }
+  .fan:hover .p1 { transform: translate(-138%, -47%) rotate(-9deg) scale(0.9); }
+  .fan:hover .p2 { transform: translate(38%, -47%) rotate(9deg) scale(0.9); }
+  @media (max-width: 640px) {
+    .fan { aspect-ratio: 16 / 14; }
+    .fan .pane { width: 46%; border-radius: 12px; }
+  }
+  .credit { margin-top: 10px; font-size: 0.72rem; color: var(--fg-2); text-align: center; }
+
+  /* by-evuli */
+  .net { position: relative; aspect-ratio: 520 / 440; }
+  .net svg { width: 100%; height: 100%; }
+  .net .edge { stroke: color-mix(in oklab, var(--chapter) 60%, #fff); stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 3 5; }
+  .net .node circle { fill: #0a1a3f; stroke: #5aa2ff; stroke-width: 1.5; }
+  .net .node path { stroke: #cfe0ff; stroke-width: 1.6; stroke-linecap: round; }
+  .net .node { animation: blink 3.6s var(--ease) infinite; animation-delay: var(--d); }
+  @keyframes blink { 50% { opacity: 0.55; } }
+  .net-mark { position: absolute; left: 50%; top: 50%; width: 22%; height: auto; transform: translate(-50%, -50%); border-radius: 26%; box-shadow: 0 0 0 10px rgb(21 92 228 / 0.18), 0 0 80px 10px rgb(21 92 228 / 0.55); }
+
+  @media (max-width: 1000px) { .window { transform: none; } }
+</style>

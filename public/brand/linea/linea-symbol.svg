@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-labelledby="title desc">
+  <title id="title">Linea symbol</title>
+  <desc id="desc">A compact symbol made from lyric timeline lines with one active playback focus point.</desc>
+  <path d="M44 42H276" fill="none" stroke="#1A1F29" stroke-width="12" stroke-linecap="round" opacity="0.92"/>
+  <path d="M44 90H276" fill="none" stroke="#5B7CFA" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="206" cy="90" r="17" fill="#5B7CFA"/>
+  <path d="M44 138H276" fill="none" stroke="#1A1F29" stroke-width="12" stroke-linecap="round" opacity="0.92"/>
+</svg>

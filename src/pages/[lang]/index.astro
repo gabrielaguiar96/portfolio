@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro'
+import Nav from '../../components/Nav.astro'
+import Hero from '../../components/Hero.astro'
+import Chapter from '../../components/Chapter.astro'
+import AlsoBuilt from '../../components/AlsoBuilt.astro'
+import About from '../../components/About.astro'
+import Contact from '../../components/Contact.astro'
+import Footer from '../../components/Footer.astro'
+import { LANGS, t, type Lang } from '../../i18n'
+import { featured } from '../../content/projects'
+import { site } from '../../content/site'
+
+export function getStaticPaths() {
+  return LANGS.map(lang => ({ params: { lang } }))
+}
+const lang = Astro.params.lang as Lang
+---
+<Base lang={lang} title={t(site.meta.title, lang)} description={t(site.meta.description, lang)} path="">
+  <Nav lang={lang} path="" />
+  <main id="main">
+    <Hero lang={lang} />
+    <section id="work" class="work-intro wrap" aria-labelledby="work-title">
+      <p class="eyebrow">{t(site.work.eyebrow, lang)}</p>
+      <h2 id="work-title">{t(site.work.title, lang)}</h2>
+    </section>
+    {featured.map((p, i) => <Chapter project={p} lang={lang} index={i} total={featured.length} />)}
+    <AlsoBuilt lang={lang} />
+    <About lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .work-intro { position: relative; z-index: 1; padding-top: calc(var(--section-y) * 1.4); }
+  .work-intro h2 { margin-top: 14px; font-size: var(--step-4); max-width: 14ch; }
+</style>

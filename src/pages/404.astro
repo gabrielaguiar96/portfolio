@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/inter'
+import '@fontsource-variable/space-grotesk'
+import '../styles/tokens.css'
+import '../styles/global.css'
+import { href, t } from '../i18n'
+import { site } from '../content/site'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 — {site.shortName}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="nf wrap">
+      <p class="code" aria-hidden="true">404</p>
+      <div class="cols">
+        <section lang="en">
+          <h1>{t(site.ui.notFound.title, 'en')}</h1>
+          <p>{t(site.ui.notFound.body, 'en')}</p>
+          <a href={href('en')}>{t(site.ui.back, 'en')} →</a>
+        </section>
+        <section lang="pt-BR">
+          <h2>{t(site.ui.notFound.title, 'pt')}</h2>
+          <p>{t(site.ui.notFound.body, 'pt')}</p>
+          <a href={href('pt')}>{t(site.ui.back, 'pt')} →</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .nf { min-height: 100svh; display: grid; align-content: center; gap: 40px; }
+  .code { font: 700 clamp(6rem, 3rem + 18vw, 16rem) / 0.8 var(--font-display); letter-spacing: -0.06em; background: linear-gradient(180deg, #fff, #7c8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  h1, h2 { font-size: var(--step-2); }
+  p { margin-top: 10px; color: var(--fg-2); }
+  a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; color: #aab4ff; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+</style>

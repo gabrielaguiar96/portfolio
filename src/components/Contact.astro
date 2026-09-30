@@ -1,0 +1,55 @@
+---
+import { t, type Lang } from '../i18n'
+import { site } from '../content/site'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+---
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="eyebrow">{t(site.contact.eyebrow, lang)}</p>
+    <h2 id="contact-title">{t(site.contact.title, lang)}</h2>
+    <p class="lead">{t(site.contact.body, lang)}</p>
+    <ul class="links">
+      <li>
+        <a href={`mailto:${site.email}`}>
+          <span class="k">{t(site.contact.emailLabel, lang)}</span>
+          <span class="v">{site.email}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/cv/Gabriel-Aguiar-Fernandes-CV.pdf" download>
+          <span class="k">{t(site.contact.cvLabel, lang)}</span>
+          <span class="v">{t(site.contact.cvValue, lang)}</span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li>
+        <a href={site.linkedin} target="_blank" rel="noopener">
+          <span class="k">{t(site.contact.linkedinLabel, lang)}</span>
+          <span class="v">in/gabriel-aguiar-fernandes</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact { position: relative; z-index: 1; padding-block: calc(var(--section-y) * 1.2) var(--section-y); background: radial-gradient(80% 60% at 50% 100%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%); }
+  h2 { margin-top: 14px; font-size: var(--step-6); line-height: 0.92; letter-spacing: -0.05em; max-width: 12ch; }
+  .lead { margin-top: 24px; color: var(--fg-2); font-size: var(--step-1); max-width: 48ch; }
+  .links { margin-top: clamp(28px, 4svh, 48px); display: grid; border-top: 1px solid var(--line); }
+  .links a { display: grid; grid-template-columns: 140px 1fr auto; align-items: center; gap: 16px; padding: 26px 4px; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding 0.4s var(--ease), background 0.4s; }
+  .links a:hover { padding-inline: 18px; background: rgb(255 255 255 / 0.03); }
+  .k { color: var(--fg-2); font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; }
+  .v { font: 600 var(--step-2) / 1.1 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .arrow { font-size: var(--step-2); transition: transform 0.4s var(--ease); }
+  .links a:hover .arrow { transform: translateX(6px); }
+  @media (max-width: 640px) {
+    .links a { grid-template-columns: 1fr auto; }
+    .k { grid-column: 1 / -1; }
+    .v { font-size: var(--step-1); }
+  }
+</style>

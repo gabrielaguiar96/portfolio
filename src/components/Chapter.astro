@@ -1,0 +1,84 @@
+---
+import { href, t, type Lang } from '../i18n'
+import type { Project } from '../content/types'
+import { site } from '../content/site'
+import StatusBadge from './StatusBadge.astro'
+import Metrics from './Metrics.astro'
+import StackChips from './StackChips.astro'
+import Mockup from './Mockup.astro'
+import { buttonColor } from '../scripts/color'
+
+interface Props { project: Project; lang: Lang; index: number; total: number }
+const { project: p, lang, index, total } = Astro.props
+const words = t(p.pitch, lang).split(' ')
+const style = `--chapter:${p.palette.accent};--chapter-2:${p.palette.accent2};--chapter-bg:${p.palette.bg};--btn:${buttonColor(p.palette.accent)}`
+---
+<section
+  class="chapter"
+  id={`work-${p.slug}`}
+  data-slug={p.slug}
+  data-shape={p.shape}
+  data-bg={p.palette.bg}
+  data-accent={p.palette.accent}
+  data-accent2={p.palette.accent2}
+  style={style}
+  aria-labelledby={`title-${p.slug}`}
+>
+  <div class="chapter-inner wrap">
+    <div class="chapter-text">
+      <div class="meta">
+        <span class="count">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+        <StatusBadge status={p.status} lang={lang} />
+      </div>
+      <h2 id={`title-${p.slug}`} class="name">
+        <img class="logo" src={p.logoOnDark ?? p.logo} alt="" height="40" transition:name={`logo-${p.slug}`} />
+        <span>{p.name}</span>
+      </h2>
+      <p class="pitch" data-split>
+        {words.map((w, i) => <span class="w"><span style={`--i:${i}`}>{w}</span></span>)}
+      </p>
+      <p class="role">{t(p.role, lang)} · {t(p.period, lang)}</p>
+      <Metrics metrics={p.metrics} lang={lang} />
+      <StackChips items={p.stack.slice(0, 8)} label={t(site.ui.stack, lang)} />
+      <div class="actions">
+        <a class="btn primary" href={href(lang, `work/${p.slug}`)}>{t(site.ui.viewCase, lang)} <span aria-hidden="true">→</span></a>
+        {p.cta ? (
+          <a class="btn" href={p.cta.url} target="_blank" rel="noopener">{t(p.cta.label, lang)} <span aria-hidden="true">↗</span></a>
+        ) : p.comingSoon ? (
+          <span class="btn soon">{t(site.ui.comingSoon, lang)}</span>
+        ) : null}
+      </div>
+    </div>
+    <div class="chapter-media">
+      <Mockup project={p} lang={lang} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .chapter { position: relative; z-index: 1; min-height: 100svh; display: flex; align-items: center; padding-block: max(var(--section-y), 88px); background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--chapter-bg) 70%, transparent) 18%, color-mix(in oklab, var(--chapter-bg) 70%, transparent) 82%, transparent); }
+  :global(html[data-motion='full']) .chapter { background: none; }
+  .chapter-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+  .chapter-text { display: grid; gap: clamp(14px, 2.4svh, 22px); align-content: start; container-type: inline-size; }
+  .meta { display: flex; align-items: center; gap: 14px; }
+  .count { font: 500 var(--step--1) / 1 var(--font-body); letter-spacing: 0.14em; color: var(--fg-2); }
+  .name { display: flex; align-items: center; gap: 14px; font-size: var(--step-1); letter-spacing: -0.01em; }
+  .logo { height: 34px; width: auto; max-width: 180px; object-fit: contain; }
+  .name span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pitch { font: 600 var(--step-3) / 1.02 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
+  .w { display: inline-block; overflow: clip; padding-bottom: 0.1em; margin-right: 0.24em; vertical-align: top; }
+  .w > span { display: inline-block; }
+  .role { color: var(--fg-2); font-size: var(--step--1); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18); text-decoration: none; font-weight: 500; transition: background 0.25s, transform 0.25s var(--ease), border-color 0.25s; }
+  .btn:hover { background: rgb(255 255 255 / 0.08); transform: translateY(-2px); }
+  .btn.primary { background: var(--btn); border-color: transparent; color: #fff; box-shadow: 0 12px 30px -10px var(--chapter); }
+  .btn.primary:hover { background: color-mix(in oklab, var(--btn) 88%, #000); }
+  .btn.soon { color: var(--fg-2); border-style: dashed; cursor: default; }
+  .btn.soon:hover { transform: none; background: none; }
+  @media (max-width: 1000px) {
+    .chapter { min-height: auto; padding-block: var(--section-y); }
+    .chapter-inner { grid-template-columns: 1fr; }
+    .chapter-media { order: -1; }
+  }
+</style>

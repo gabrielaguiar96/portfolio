@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.claude/
+.superpowers/
+.DS_Store
+cv/cv.html
+cv/preview-*.png
+cv/ats.html
