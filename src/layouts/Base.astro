@@ -19,7 +19,7 @@ interface Props {
   /** Inline CSS custom properties for pages with their own palette. */
   theme?: string
 }
-const { lang, title, description, path, ogImage = `/og-${lang}.png`, theme } = Astro.props
+const { lang, title, description, path, ogImage = `/og-${lang}.png?v=2`, theme } = Astro.props
 const origin = Astro.site?.origin ?? ''
 const url = (l: Lang) => origin + href(l, path)
 ---
