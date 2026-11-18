@@ -14,13 +14,13 @@ export const cv = {
     'Portfolio: gabrielaguiar.pages.dev': 'https://gabrielaguiar.pages.dev',
   },
   summary:
-    'AI builder with seven years in People Operations. Since January 2026 I design, build and run production software with AI coding agents, solo and end to end: a multi-tenant SaaS platform used by 15 healthcare units, a full HRIS used daily by a 200+ person remote company, an autonomous AI news site and a native desktop app. I combine business process mapping with stakeholders and hands-on engineering in TypeScript, React, Next.js, PostgreSQL and Rust, plus LLM integration, CI/CD and cloud deployment.',
+    'AI builder with seven years in People Operations. Since March 2026 I design, build and run production software with AI coding agents, solo and end to end: a multi-tenant SaaS platform used by 15 healthcare units, a full HRIS used daily by a 200+ person remote company, an autonomous AI news site and a native desktop app. I combine business process mapping with stakeholders and hands-on engineering in TypeScript, React, Next.js, PostgreSQL and Rust, plus LLM integration, CI/CD and cloud deployment.',
   experience: [
     {
       role: 'AI Builder (Independent)',
       org: 'Self-employed',
       where: 'Remote',
-      when: 'Jan 2026 – Present',
+      when: 'Mar 2026 – Present',
       bullets: [
         'Design, build, deploy and maintain production software solo using AI coding agents (Claude Code, Codex, Cursor).',
         'Deliver by-evuli, a multi-tenant operations platform for a healthcare franchise network (client project, 15 units live).',

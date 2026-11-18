@@ -7,6 +7,7 @@ export const site = {
   name: 'Gabriel Aguiar Fernandes',
   shortName: 'Gabriel Aguiar',
   email: 'gabrielaguiar96@gmail.com',
+  whatsapp: { number: '5585992118396', display: '+55 85 99211-8396' },
   linkedin: 'https://www.linkedin.com/in/gabriel-aguiar-fernandes',
   location: { en: 'Fortaleza, Brazil · Remote', pt: 'Fortaleza, Brasil · Remoto' },
   meta: {
@@ -107,6 +108,7 @@ export const site = {
       pt: 'Aberto a vagas de AI builder, product engineering e People-tech — remoto, de qualquer lugar.',
     },
     emailLabel: { en: 'Email', pt: 'E-mail' },
+    whatsappLabel: { en: 'WhatsApp', pt: 'WhatsApp' },
     linkedinLabel: { en: 'LinkedIn', pt: 'LinkedIn' },
     cvLabel: { en: 'CV', pt: 'CV' },
     cvValue: { en: 'Download PDF', pt: 'Baixar PDF (EN)' },
