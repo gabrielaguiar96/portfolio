@@ -19,6 +19,13 @@ const { lang } = Astro.props
         </a>
       </li>
       <li>
+        <a href={`https://wa.me/${site.whatsapp.number}`} target="_blank" rel="noopener">
+          <span class="k">{t(site.contact.whatsappLabel, lang)}</span>
+          <span class="v">{site.whatsapp.display}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
         <a href="/cv/Gabriel-Aguiar-Fernandes-CV.pdf" download>
           <span class="k">{t(site.contact.cvLabel, lang)}</span>
           <span class="v">{t(site.contact.cvValue, lang)}</span>
