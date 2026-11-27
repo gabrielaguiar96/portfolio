@@ -13,7 +13,10 @@ const { metrics, lang, size = 'md' } = Astro.props
         {m.display ? (
           <span class="metric-text">{t(m.display, lang)}</span>
         ) : (
-          <span class="metric-value" data-to={m.value} data-suffix={m.suffix ?? ''}>{m.value}{m.suffix ?? ''}</span>
+          <>
+            <span class="metric-value" data-to={m.value} data-suffix={m.suffix ?? ''} aria-hidden="true">{m.value}{m.suffix ?? ''}</span>
+            <span class="visually-hidden">{m.value}{m.suffix ?? ''}</span>
+          </>
         )}
       </dd>
     </div>

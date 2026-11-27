@@ -49,7 +49,7 @@ const theme = `--chapter:${p.palette.accent};--chapter-2:${p.palette.accent2};--
       </div>
     </header>
 
-    <section class="wrap media"><Mockup project={p} lang={lang} eager limit={portrait ? 3 : 1} /></section>
+    <section class="wrap media"><Mockup project={p} lang={lang} eager wide limit={portrait ? 3 : 1} /></section>
 
     <section class="wrap two">
       <div>
@@ -170,10 +170,8 @@ const theme = `--chapter:${p.palette.accent};--chapter-2:${p.palette.accent2};--
   .next:hover .next-name { color: var(--n); }
   @media (max-width: 800px) {
     .two, .highlights, .gallery { grid-template-columns: 1fr; }
-    .video { display: grid; gap: 12px; }
-  .video video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 1px solid var(--line); background: #000; box-shadow: 0 40px 100px -40px var(--chapter); }
-  .video figcaption { display: grid; gap: 6px; color: var(--fg-2); }
-  .video small { font-size: 0.75rem; opacity: 0.8; }
-  .gallery.portrait { grid-template-columns: 1fr 1fr; }
+    .gallery.portrait { grid-template-columns: 1fr 1fr; }
   }
+  /* balance só equilibra até 6 linhas; no celular o pitch passa disso e sobrava uma palavra sozinha. */
+  @media (max-width: 480px) { .pitch { text-wrap: pretty; } }
 </style>
