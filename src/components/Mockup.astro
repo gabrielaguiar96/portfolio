@@ -4,8 +4,13 @@ import { t, type Lang } from '../i18n'
 import type { Project } from '../content/types'
 import { screenImage } from '../content/screens'
 
-interface Props { project: Project; lang: Lang; eager?: boolean; limit?: number }
-const { project, lang, eager = false, limit = 3 } = Astro.props
+interface Props { project: Project; lang: Lang; eager?: boolean; limit?: number; /** Ocupa a largura do conteúdo (case), não a coluna do capítulo. */ wide?: boolean }
+const { project, lang, eager = false, limit = 3, wide = false } = Astro.props
+// Case: a mídia vai até ~1080px (1180 menos as margens); na home fica na coluna de 7/12.
+const sizes = wide
+  ? { fan: '(min-width: 1240px) 390px, 36vw', bare: '(min-width: 1240px) 1080px, 92vw', window: '(min-width: 1240px) 1080px, 92vw' }
+  : { fan: '(min-width: 1000px) 22vw, 36vw', bare: '(min-width: 1000px) 58vw, 92vw', window: '(min-width: 1000px) 56vw, 92vw' }
+const windowWidths = wide ? [640, 1024, 1600, 2400] : [640, 1024, 1600]
 
 const shots = project.screens.slice(0, limit).map(s => ({ img: screenImage(s, lang), alt: t(s.alt, lang), bare: !!s.bare }))
 const bare = shots.length === 1 && shots[0].bare
@@ -24,13 +29,13 @@ const clinics = Array.from({ length: 14 }, (_, i) => {
     <div class="fan">
       {shots.slice(0, 3).map((s, i) => (
         <div class:list={['pane', `p${i}`]}>
-          <Picture src={s.img} alt={s.alt} formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 1000px) 22vw, 36vw" loading={eager && i === 0 ? 'eager' : 'lazy'} />
+          <Picture src={s.img} alt={s.alt} formats={['avif', 'webp']} widths={[360, 560, 800]} sizes={sizes.fan} loading={eager && i === 0 ? 'eager' : 'lazy'} />
         </div>
       ))}
     </div>
   ) : bare ? (
     <div class="bare">
-      <Picture src={shots[0].img} alt={shots[0].alt} formats={['avif', 'webp']} widths={[640, 1024, 1600, 2400]} sizes="(min-width: 1000px) 58vw, 92vw" loading={eager ? 'eager' : 'lazy'} />
+      <Picture src={shots[0].img} alt={shots[0].alt} formats={['avif', 'webp']} widths={[640, 1024, 1600, 2400]} sizes={sizes.bare} loading={eager ? 'eager' : 'lazy'} />
     </div>
   ) : shots.length > 0 ? (
     <div class="window">
@@ -41,8 +46,8 @@ const clinics = Array.from({ length: 14 }, (_, i) => {
             src={s.img}
             alt={s.alt}
             formats={['avif', 'webp']}
-            widths={[640, 1024, 1600]}
-            sizes="(min-width: 1000px) 56vw, 92vw"
+            widths={windowWidths}
+            sizes={sizes.window}
             loading={eager && i === 0 ? 'eager' : 'lazy'}
             class:list={['shot', { active: i === 0 }]}
             data-shot={i}
@@ -102,7 +107,10 @@ const clinics = Array.from({ length: 14 }, (_, i) => {
   .fan:hover .p2 { transform: translate(38%, -47%) rotate(9deg) scale(0.9); }
   @media (max-width: 640px) {
     .fan { aspect-ratio: 16 / 14; }
-    .fan .pane { width: 46%; border-radius: 12px; }
+    /* Celular: o leque cabe inteiro na largura (com 46% e -128%/28% as laterais saíam ~18px da tela e davam rolagem lateral). */
+    .fan .pane { width: 38%; border-radius: 12px; }
+    .fan .p1, .fan:hover .p1 { transform: translate(-122%, -46%) rotate(-7deg) scale(0.88); }
+    .fan .p2, .fan:hover .p2 { transform: translate(22%, -46%) rotate(7deg) scale(0.88); }
   }
   .credit { margin-top: 10px; font-size: 0.72rem; color: var(--fg-2); text-align: center; }
 

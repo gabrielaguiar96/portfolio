@@ -62,6 +62,12 @@ describe('build output', () => {
     expect(html('robots.txt')).toMatch(/Sitemap: .*\/sitemap\.xml/)
     for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og-en.png', 'og-pt.png']) expect(existsSync(`dist/${f}`), f).toBe(true)
   })
+  it('canonical, og and sitemap use the public domain (pages.dev only redirects)', () => {
+    expect(html('pt/index.html')).toContain('<link rel="canonical" href="https://gabrielaguiar.app/pt/"')
+    expect(html('en/work/linea/index.html')).toContain('content="https://gabrielaguiar.app/og-en.png?v=2"')
+    expect(html('robots.txt')).toContain('Sitemap: https://gabrielaguiar.app/sitemap.xml')
+    expect(html('sitemap.xml')).not.toContain('pages.dev')
+  })
   it('uses view transitions between chapter logo and case', () => {
     expect(html('en/index.html')).toMatch(/data-astro-transition-scope/)
   })
