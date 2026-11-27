@@ -102,7 +102,10 @@ const clinics = Array.from({ length: 14 }, (_, i) => {
   .fan:hover .p2 { transform: translate(38%, -47%) rotate(9deg) scale(0.9); }
   @media (max-width: 640px) {
     .fan { aspect-ratio: 16 / 14; }
-    .fan .pane { width: 46%; border-radius: 12px; }
+    /* Celular: o leque cabe inteiro na largura (com 46% e -128%/28% as laterais saíam ~18px da tela e davam rolagem lateral). */
+    .fan .pane { width: 38%; border-radius: 12px; }
+    .fan .p1, .fan:hover .p1 { transform: translate(-122%, -46%) rotate(-7deg) scale(0.88); }
+    .fan .p2, .fan:hover .p2 { transform: translate(22%, -46%) rotate(7deg) scale(0.88); }
   }
   .credit { margin-top: 10px; font-size: 0.72rem; color: var(--fg-2); text-align: center; }
 
