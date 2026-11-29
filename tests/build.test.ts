@@ -27,6 +27,8 @@ describe('build output', () => {
     expect(en).toContain('mailto:gabrielaguiar96@gmail.com')
     expect(en).toContain('linkedin.com/in/gabriel-aguiar-fernandes')
     expect(en).toContain('https://wa.me/5585992118396')
+    expect(en).toContain('https://github.com/gabrielaguiar96')
+    expect(html('pt/index.html')).toContain('https://github.com/gabrielaguiar96')
   })
   it('hreflang alternates', () => {
     expect(html('en/index.html')).toMatch(/hreflang="pt-BR"[^>]+href="[^"]*\/pt\/"/)
