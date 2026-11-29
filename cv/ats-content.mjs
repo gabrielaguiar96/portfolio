@@ -6,11 +6,13 @@ export const cv = {
     'Fortaleza, Brazil (UTC-3) | Open to remote',
     'gabrielaguiar96@gmail.com',
     'linkedin.com/in/gabriel-aguiar-fernandes',
+    'github.com/gabrielaguiar96',
     'Portfolio: gabrielaguiar.pages.dev',
   ],
   links: {
     'gabrielaguiar96@gmail.com': 'mailto:gabrielaguiar96@gmail.com',
     'linkedin.com/in/gabriel-aguiar-fernandes': 'https://www.linkedin.com/in/gabriel-aguiar-fernandes',
+    'github.com/gabrielaguiar96': 'https://github.com/gabrielaguiar96',
     'Portfolio: gabrielaguiar.pages.dev': 'https://gabrielaguiar.pages.dev',
   },
   summary:
