@@ -4,16 +4,16 @@ export const linea: Project = {
   slug: 'linea',
   name: 'Linea',
   logo: '/brand/linea/linea-logo-lockup-dark.svg',
-  status: 'beta',
+  status: 'open',
   period: { en: '2026', pt: '2026' },
-  role: { en: 'Solo builder · own product', pt: 'Construção solo · produto próprio' },
+  role: { en: 'Solo builder · first version: closed beta', pt: 'Construção solo · primeira versão: beta fechado' },
   pitch: {
     en: "A native media companion that shows synced lyrics over whatever you're playing.",
     pt: 'Um companheiro de mídia nativo que mostra letras sincronizadas sobre o que você estiver ouvindo.',
   },
   summary: {
-    en: 'Linea notices what is already playing — YouTube, Apple Music, the browser — finds the lyrics and their timing, and floats them over your screen as a native overlay or mini-player on macOS and Windows.',
-    pt: 'O Linea percebe o que já está tocando — YouTube, Apple Music, o navegador — encontra a letra e o tempo de cada verso e mostra tudo por cima da tela, como overlay nativo ou mini-player, no macOS e no Windows.',
+    en: 'Linea notices what is already playing — YouTube, Apple Music, the browser — finds the lyrics and their timing, and floats them over your screen as a native overlay or mini-player. This case covers the first version, for macOS and Windows, whose closed beta is being wound down. Linea is now being rebuilt as open source, adding Linux; only the open version will remain.',
+    pt: 'O Linea percebe o que já está tocando — YouTube, Apple Music, o navegador — encontra a letra e o tempo de cada verso e mostra tudo por cima da tela, como overlay nativo ou mini-player. Este case mostra a primeira versão, para macOS e Windows, cujo beta fechado está sendo encerrado. Agora o Linea está sendo refeito como open source, também para Linux; só a versão aberta vai continuar.',
   },
   problem: {
     en: 'Lyrics apps live inside one player, sync badly and feel like web pages glued to the desktop.',
@@ -47,7 +47,10 @@ export const linea: Project = {
   integrations: ['Apple Music', 'YouTube', 'LRCLIB'],
   palette: { bg: '#0f1115', accent: '#5b7cfa', accent2: '#d9e0ea' },
   shape: 'waves',
-  cta: { label: { en: 'Visit getlinea.pages.dev', pt: 'Visitar getlinea.pages.dev' }, url: 'https://getlinea.pages.dev' },
+  cta: {
+    label: { en: 'Open-source rebuild on GitHub', pt: 'Reconstrução open source no GitHub' },
+    url: 'https://github.com/gabrielaguiar96/linea',
+  },
   screens: [
     { src: 'linea/mode-col', localized: true, alt: { en: 'Linea column mode: synced lyrics over the album cover', pt: 'Modo coluna do Linea: letra sincronizada sobre a capa' } },
     { src: 'linea/instrumental', localized: true, alt: { en: 'Linea during an instrumental break', pt: 'Linea durante um trecho instrumental' } },

@@ -1,6 +1,6 @@
 import type { Localized } from '../i18n'
 
-export type Status = 'live' | 'internal' | 'beta' | 'prototype'
+export type Status = 'live' | 'internal' | 'beta' | 'open' | 'prototype'
 export type SceneShape = 'network' | 'waves' | 'orgchart' | 'pitch'
 
 export type Metric = {

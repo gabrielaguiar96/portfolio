@@ -16,7 +16,7 @@ export const cv = {
     'Portfolio: gabrielaguiar.pages.dev': 'https://gabrielaguiar.pages.dev',
   },
   summary:
-    'AI builder with seven years in People Operations. Since March 2026 I design, build and run production software with AI coding agents, solo and end to end: a multi-tenant SaaS platform used by 15 healthcare units, a full HRIS used daily by a 200+ person remote company, an autonomous AI news site and a native desktop app. I combine business process mapping with stakeholders and hands-on engineering in TypeScript, React, Next.js, PostgreSQL and Rust, plus LLM integration, CI/CD and cloud deployment.',
+    'AI builder with seven years in People Operations. Since March 2026 I design, build and run production software with AI coding agents, solo and end to end: a multi-tenant SaaS platform used by 15 healthcare units, a full HRIS used daily by a 200+ person remote company, and an autonomous AI news site. I\'m also rebuilding Linea, a desktop lyrics app, as open source. I combine business process mapping with stakeholders and hands-on engineering in TypeScript, React, Next.js, PostgreSQL and Rust, plus LLM integration, CI/CD and cloud deployment.',
   experience: [
     {
       role: 'AI Builder (Independent)',
@@ -100,10 +100,10 @@ export const cv = {
     },
     {
       name: 'Linea',
-      meta: 'Native desktop app for synced lyrics (macOS, Windows) | Private beta',
+      meta: 'Desktop app for synced lyrics | Closed beta being wound down; open-source rebuild in progress',
       bullets: [
-        'Rust/Tauri core with native overlays in Swift/AppKit (macOS) and Win32/DirectComposition (Windows).',
-        'On-device speech recognition (MLX) for word-level timing; about 67,000 lines of Rust.',
+        'Beta (macOS, Windows): Rust/Tauri core, native overlays in Swift/AppKit and Win32/DirectComposition, on-device speech recognition (MLX); about 67,000 lines of Rust.',
+        'Open-source rebuild (MIT), adding Linux: github.com/gabrielaguiar96/linea.',
       ],
     },
   ],

@@ -44,7 +44,7 @@ export const site = {
   },
   work: {
     eyebrow: { en: 'Selected work', pt: 'Trabalhos selecionados' },
-    title: { en: 'Four products. All in real use.', pt: 'Quatro produtos. Todos em uso de verdade.' },
+    title: { en: 'Four products, built end to end.', pt: 'Quatro produtos, de ponta a ponta.' },
   },
   alsoBuilt: {
     eyebrow: { en: 'Also built', pt: 'Também construí' },
@@ -74,7 +74,10 @@ export const site = {
       years: { en: '2026 — now', pt: '2026 — hoje' },
       org: 'Independent',
       role: { en: 'AI Builder', pt: 'AI Builder' },
-      note: { en: 'by-evuli, Linea, Sou Leão', pt: 'by-evuli, Linea, Sou Leão' },
+      note: {
+        en: 'by-evuli, Linea, Sou Leão · contributing to xone, a Linux driver',
+        pt: 'by-evuli, Linea, Sou Leão · contribuo com o xone, um driver Linux',
+      },
     },
     {
       years: { en: 'Mar 2025 — Sep 2026', pt: 'mar/2025 — set/2026' },
@@ -141,6 +144,7 @@ export const site = {
       live: { en: 'Live', pt: 'No ar' },
       internal: { en: 'In internal use', pt: 'Em uso interno' },
       beta: { en: 'Private beta', pt: 'Beta privado' },
+      open: { en: 'Open-source rebuild underway', pt: 'Reconstrução open source em andamento' },
       prototype: { en: 'Prototype', pt: 'Protótipo' },
     } satisfies Record<Status, Localized>,
     notFound: {

@@ -59,7 +59,12 @@ describe('content', () => {
     expect(bySlug('evuli')?.screens.length).toBeGreaterThan(0)
     expect(bySlug('evuli')?.screens.every(s => s.src.startsWith('evuli/lp-'))).toBe(true)
     expect(bySlug('evuli')?.cta?.url).toBe('https://byevuli.com.br')
-    expect(bySlug('linea')?.cta?.url).toBe('https://getlinea.pages.dev')
+    // The closed beta is being wound down. The public repo is a rebuild, not the code shown in the case: the label must say so.
+    expect(bySlug('linea')?.status).toBe('open')
+    expect(bySlug('linea')?.role.en).toMatch(/first version/i)
+    expect(bySlug('linea')?.cta?.url).toBe('https://github.com/gabrielaguiar96/linea')
+    expect(bySlug('linea')?.cta?.label.en).toMatch(/rebuild/i)
+    expect(bySlug('linea')?.cta?.label.pt).toMatch(/reconstrução/i)
     expect(featured.some(p => p.comingSoon)).toBe(false)
   })
 })
