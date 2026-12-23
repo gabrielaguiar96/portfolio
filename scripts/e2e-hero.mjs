@@ -1,6 +1,6 @@
 // E2E: the hero particle scene must be running without any user interaction.
 // Usage: node scripts/e2e-hero.mjs [baseUrl]   (default: http://localhost:4322)
-import { chromium } from '/Users/gabriel/Documents/atsproject/node_modules/playwright/index.mjs'
+import { chromium } from 'playwright'
 const B = process.argv[2] || 'http://localhost:4322'
 const b = await chromium.launch({ args: ['--use-gl=angle', '--ignore-gpu-blocklist'] })
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } })

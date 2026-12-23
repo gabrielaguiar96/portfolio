@@ -40,7 +40,13 @@ Use `bun run test`, not `bun test`: the suite runs on Vitest.
 | `scripts/` | Social images, screenshots and browser checks |
 | `tests/` | Vitest suite |
 
-The generators in `cv/` and the files in `scripts/` import Playwright from a path on my machine. To run them, install Playwright and change that import. The site itself doesn't need it.
+The CV generators and the files in `scripts/` use Playwright. Install its browser once, then run them with Node:
+
+```bash
+bunx playwright install chromium
+node cv/build.mjs        # visual CV
+node cv/build-ats.mjs    # ATS CV
+```
 
 ## Credits
 

@@ -7,13 +7,13 @@ export const cv = {
     'gabrielaguiar96@gmail.com',
     'linkedin.com/in/gabriel-aguiar-fernandes',
     'github.com/gabrielaguiar96',
-    'Portfolio: gabrielaguiar.pages.dev',
+    'Portfolio: gabrielaguiar.app',
   ],
   links: {
     'gabrielaguiar96@gmail.com': 'mailto:gabrielaguiar96@gmail.com',
     'linkedin.com/in/gabriel-aguiar-fernandes': 'https://www.linkedin.com/in/gabriel-aguiar-fernandes',
     'github.com/gabrielaguiar96': 'https://github.com/gabrielaguiar96',
-    'Portfolio: gabrielaguiar.pages.dev': 'https://gabrielaguiar.pages.dev',
+    'Portfolio: gabrielaguiar.app': 'https://gabrielaguiar.app',
   },
   summary:
     'AI builder with seven years in People Operations. Since March 2026 I design, build and run production software with AI coding agents, solo and end to end: a multi-tenant SaaS platform used by 15 healthcare units, a full HRIS used daily at a remote company that grew to 200+ people, and an autonomous AI news site. I\'m also rebuilding Linea, a desktop lyrics app, as open source. I combine business process mapping with stakeholders and hands-on engineering in TypeScript, React, Next.js, PostgreSQL and Rust, plus LLM integration, CI/CD and cloud deployment.',
