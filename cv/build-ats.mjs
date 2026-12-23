@@ -2,7 +2,7 @@
 //   cv/Gabriel-Aguiar-Fernandes-CV-ATS.pdf and .docx (+ copies in public/cv/).
 // Plain single-column layout, standard section names, no images/tables/columns, real text.
 // Usage: node cv/build-ats.mjs
-import { chromium } from '/Users/gabriel/Documents/atsproject/node_modules/playwright/index.mjs'
+import { chromium } from 'playwright'
 import { AlignmentType, BorderStyle, Document, ExternalHyperlink, LevelFormat, Packer, Paragraph, TextRun } from 'docx'
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

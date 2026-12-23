@@ -1,12 +1,12 @@
 // Builds the visual CV: cv/template.html → cv/cv.html → cv/Gabriel-Aguiar-Fernandes-CV.pdf (+ copy in public/cv/).
 // Usage: node cv/build.mjs
-import { chromium } from '/Users/gabriel/Documents/atsproject/node_modules/playwright/index.mjs'
+import { chromium } from 'playwright'
 import QRCode from 'qrcode'
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const dir = fileURLToPath(new URL('.', import.meta.url))
-const url = 'https://gabrielaguiar.pages.dev'
+const url = 'https://gabrielaguiar.app'
 
 const qr = (await QRCode.toString(url, { type: 'svg', margin: 0, color: { dark: '#07080c', light: '#ffffff' }, errorCorrectionLevel: 'M' })).replace(/^<\?xml[^>]*>/, '')
 

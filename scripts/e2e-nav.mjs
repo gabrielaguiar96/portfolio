@@ -1,6 +1,6 @@
 // E2E regression: menu anchor links must scroll (run against a preview or the live URL).
 // Usage: node scripts/e2e-nav.mjs [baseUrl]   (default: http://localhost:4322)
-import { chromium } from '/Users/gabriel/Documents/atsproject/node_modules/playwright/index.mjs'
+import { chromium } from 'playwright'
 const B = process.argv[2] || 'http://localhost:4322'
 const b = await chromium.launch({ args: ['--use-gl=angle', '--ignore-gpu-blocklist'] })
 let fails = 0

@@ -1,5 +1,5 @@
 // Renders the 1200×630 social images (public/og-en.png, public/og-pt.png) from the site copy.
-import { chromium } from '/Users/gabriel/Documents/atsproject/node_modules/playwright/index.mjs'
+import { chromium } from 'playwright'
 import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
 

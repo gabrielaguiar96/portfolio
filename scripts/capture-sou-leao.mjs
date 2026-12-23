@@ -1,5 +1,5 @@
 // Captures the public Sou Leão site for the portfolio chapter (public content only).
-import { chromium } from '/Users/gabriel/Documents/atsproject/node_modules/playwright/index.mjs'
+import { chromium } from 'playwright'
 
 import { fileURLToPath } from 'node:url'
 const OUT = fileURLToPath(new URL('../src/assets/screens/sou-leao/', import.meta.url))
