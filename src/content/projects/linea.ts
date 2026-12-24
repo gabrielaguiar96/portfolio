@@ -33,7 +33,7 @@ export const linea: Project<LineaDemo> = {
         ['2', 'systems: Mac and Windows'],
       ],
       code: 'Code on GitHub',
-      note: 'Songs and artwork (adapted): <a href="https://www.joshwoodward.com" target="_blank" rel="noopener">Josh Woodward</a>, CC&nbsp;BY&nbsp;4.0',
+      note: 'The numbers are from the first version. The public code is a rebuild. Songs and artwork (adapted): <a href="https://www.joshwoodward.com" target="_blank" rel="noopener">Josh Woodward</a>, CC&nbsp;BY&nbsp;4.0',
     },
     pt: {
       audience: 'Música',
@@ -50,7 +50,7 @@ export const linea: Project<LineaDemo> = {
         ['2', 'sistemas: Mac e Windows'],
       ],
       code: 'Código no GitHub',
-      note: 'Músicas e capa (adaptada): <a href="https://www.joshwoodward.com" target="_blank" rel="noopener">Josh Woodward</a>, CC&nbsp;BY&nbsp;4.0',
+      note: 'Os números são da primeira versão. O código aberto é uma reconstrução. Músicas e capa (adaptada): <a href="https://www.joshwoodward.com" target="_blank" rel="noopener">Josh Woodward</a>, CC&nbsp;BY&nbsp;4.0',
     },
   },
   page: {

@@ -116,7 +116,7 @@ export const cv = {
   ],
   skills: [
     ['AI and LLMs', 'Claude Code, Codex, Cursor, GitHub Copilot, AI agents, LLM integration, prompt engineering, model routing, OpenAI, Anthropic, Gemini'],
-    ['Languages and frameworks', 'TypeScript, JavaScript, React, Next.js, Node.js, Bun, Svelte, Rust, C, Tauri, Swift, SQL'],
+    ['Languages and frameworks', 'TypeScript, JavaScript, React, Next.js, Node.js, Bun, Svelte, Rust, Tauri, Swift, SQL'],
     ['Data and backend', 'PostgreSQL, Supabase, Drizzle ORM, REST APIs, Row-Level Security'],
     ['DevOps and quality', 'Cloudflare Workers and Pages, Docker, GitHub Actions, CI/CD, Vitest, Playwright, Git'],
     ['People Operations', 'HRIS (HiBob, Personio), recruitment and ATS, onboarding, performance management, compensation, people analytics'],

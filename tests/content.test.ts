@@ -67,6 +67,16 @@ describe('content', () => {
     }
     for (const f of ['attached.mp4', 'attached.webm', 'attached-poster.jpg']) expect(existsSync(`public/media/linea/${f}`), f).toBe(true)
   })
+  it('says the public Linea code is a rebuild, not the version the numbers describe', () => {
+    const { home, page } = bySlug('linea')!
+    expect(home.en.note).toMatch(/first version.*rebuild/)
+    expect(home.pt.note).toMatch(/primeira versão.*reconstrução/)
+    expect(page.en.now).toMatch(/rebuilding.*first version/)
+    expect(page.pt.now).toMatch(/refazendo.*primeira versão/)
+  })
+  it('never ships forbidden sources', () => {
+    expect(JSON.stringify({ projects, about, site })).not.toMatch(/\.wav|tmp-love|evuli-video-socios|bi-mvp|conta-azul|dofus|footlify/i)
+  })
   it('says the screens with people show made-up or anonymized data', () => {
     expect(bySlug('evuli')!.page.pt.note).toMatch(/dados fictícios/)
     expect(bySlug('evuli')!.page.en.note).toMatch(/made-up data/)
