@@ -17,7 +17,7 @@ const sphere = Array.from({ length: 420 }, (_, i) => {
 }).join('')
 const glow = '<defs><radialGradient id="g"><stop offset="0" stop-color="#7c8cff" stop-opacity=".35"/><stop offset=".6" stop-color="#7c8cff" stop-opacity=".06"/><stop offset="1" stop-color="#7c8cff" stop-opacity="0"/></radialGradient></defs><circle cx="500" cy="500" r="480" fill="url(#g)"/>'
 
-// by-evuli network: clinics around a hub.
+// By Evuli network: clinics around a hub.
 const net = Array.from({ length: 15 }, (_, i) => {
   const a = (i / 15) * Math.PI * 2, x = 200 + Math.cos(a) * 150, y = 55 + Math.sin(a) * 42
   return `<line x1="200" y1="55" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#5aa2ff" stroke-opacity=".35" stroke-dasharray="3 4"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#0a1a3f" stroke="#5aa2ff"/>`

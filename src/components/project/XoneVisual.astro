@@ -1,0 +1,116 @@
+---
+import type { Lang } from '../../i18n'
+import { xone } from '../../content/projects/xone'
+import Icon from '../Icon.astro'
+import Shot from '../Shot.astro'
+
+interface Props {
+  lang: Lang
+  part: 'hero' | 'demo' | number
+}
+const { lang, part } = Astro.props
+const { shotAlt, demo, tests, mergedTitle, release } = xone.page[lang]
+const repo = 'https://github.com/dlundqvist/xone'
+
+/** Part of pull request 241. On narrow screens the comment and the long signature give way to `short`. */
+const comment = [
+  '/*',
+  ' * An IN URB that sits on urbs_in_busy without being in flight can never be',
+  ' * removed by usb_kill_anchored_urbs(): usb_kill_urb() returns immediately and',
+  ' * leaves it anchored, so disconnect spins forever in hub_event (all other USB',
+  ' * opens then block in D state and shutdown hangs). Every path that anchors to',
+  ' * busy and then fails to submit must move the URB back to idle.',
+  ' */',
+]
+const signature = 'static void xone_dongle_park_urb_in(struct xone_dongle *dongle, struct urb *urb)'
+const short = 'static void xone_dongle_park_urb_in(…)'
+const body = [
+  '{',
+  '    usb_get_urb(urb);',
+  '    usb_unanchor_urb(urb);',
+  '    usb_anchor_urb(urb, &dongle->urbs_in_idle);',
+  '    usb_put_urb(urb);',
+  '}',
+]
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const highlight = (s: string) =>
+  escape(s)
+    .replace(/\b(static|void|struct|if|return)\b/g, '<b>$1</b>')
+    .replace(/([a-zA-Z_]\w*)(?=\()/g, '<u>$1</u>')
+const line = (code: string, cls = '') => `<div class="${cls}"><s>+</s>${code}</div>`
+const code = [
+  ...comment.map(s => line(`<i>${escape(s)}</i>`, 'lg')),
+  line(highlight(signature), 'lg'),
+  line(highlight(short), 'cu'),
+  ...body.map(s => line(highlight(s))),
+].join('')
+
+const merged = [
+  { pr: 279, title: 'dongle: fix autosuspend and make recovery more reliable' },
+  { pr: 277, title: 'headset: don’t wait for userspace to close the sound card' },
+  { pr: 253, title: 'dongle: don’t wait for clients to power off when unplugged' },
+  { pr: 252, title: 'dongle: drop a client whose controller associates again' },
+  { pr: 241, title: 'dongle: never leave an idle URB on urbs_in_busy' },
+]
+const and = lang === 'pt' ? ' e ' : ' and '
+---
+{part === 'hero' && (
+  <Fragment>
+    <Shot name="screens/xone/change-266" alt={shotAlt} class="win" sizes="(max-width: 1040px) 94vw, 59vw" first />
+    <Shot name={`screens/xone/release-${lang}`} class="card" sizes="(max-width: 1040px) 36vw, 20vw" />
+  </Fragment>
+)}
+{part === 0 && (
+  <div class="ci kk">
+    <div class="kd cd">
+      <header><span>transport/dongle.c</span><a href={`${repo}/pull/241`} target="_blank" rel="noopener">#241</a></header>
+      <pre set:html={code} />
+    </div>
+  </div>
+)}
+{part === 1 && (
+  <div class="ci kk">
+    <div class="kd te">
+      <h4>{tests.title}</h4>
+      <ul>{tests.items.map(x => <li class={x.tested ? 'ok' : 'na'}><span>{x.label}</span><b>{x.tested ? tests.tested : tests.notTested}</b></li>)}</ul>
+    </div>
+  </div>
+)}
+{part === 2 && (
+  <div class="ci kk">
+    <div class="kd ls">
+      <h4>{mergedTitle}</h4>
+      <ul>
+        {merged.map(m => (
+          <li><Icon name="merged" /><span lang="en">{m.title} <a href={`${repo}/pull/${m.pr}`} target="_blank" rel="noopener">#{m.pr}</a></span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}
+{part === 3 && (
+  <div class="ci kk">
+    <div class="kd re">
+      <h4>{release.name}<small>{release.date}</small></h4>
+      <ul>{release.items.map(x => <li>{x}</li>)}</ul>
+      <a href={`${repo}/releases/tag/v0.6.0`} target="_blank" rel="noopener">{release.link}</a>
+    </div>
+  </div>
+)}
+{part === 'demo' && (
+  <Fragment>
+    <div class="vs" aria-live="polite">
+      {demo.fixes.map((f, i) => (
+        <div data-v={i} class:list={['aa', { on: i === 0 }]}>
+          <div><h4>{demo.before}</h4><strong>{f.before}</strong><p>{f.beforeText}</p></div>
+          <div class="ag"><h4>{demo.now}</h4><strong>{f.now}</strong><p>{f.nowText}</p></div>
+          <p class="vm">
+            {f.prs.length > 1 ? demo.changes : demo.change}{' '}
+            {f.prs.map((n, k) => <Fragment>{k > 0 && and}<a href={`${repo}/pull/${n}`} target="_blank" rel="noopener">#{n}</a></Fragment>)}
+          </p>
+        </div>
+      ))}
+    </div>
+    <p class="rs"><small>{demo.note}</small></p>
+  </Fragment>
+)}

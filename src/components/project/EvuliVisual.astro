@@ -1,0 +1,59 @@
+---
+import type { Lang } from '../../i18n'
+import { evuli } from '../../content/projects/evuli'
+import Shot from '../Shot.astro'
+
+interface Props {
+  lang: Lang
+  part: 'hero' | 'demo' | number
+}
+const { lang, part } = Astro.props
+const { shotAlt, steps, demo } = evuli.page[lang]
+const shots = ['chat', 'pipeline', 'schedule', 'patient', 'month']
+const half = '(max-width: 760px) 100vw, 56vw'
+
+/** Made-up schedule. `clinic` is the index in `demo.options`. */
+const rows = [
+  { clinic: 0, patient: 'Ana R.', time: '08:00' },
+  { clinic: 1, patient: 'Bruno C.', time: '08:30' },
+  { clinic: 0, patient: 'Camila F.', time: '09:00' },
+  { clinic: 2, patient: 'Diego M.', time: '09:30' },
+  { clinic: 1, patient: 'Elisa T.', time: '10:00' },
+  { clinic: 0, patient: 'Fábio N.', time: '10:30' },
+]
+---
+{part === 'hero' && (
+  <Fragment>
+    <Shot name="screens/evuli/results" alt={shotAlt} class="win" sizes="(max-width: 1040px) 94vw, 59vw" first />
+    <Shot name="screens/evuli/results-phone" class="tel" sizes="(max-width: 760px) 30vw, 11vw" first />
+  </Fragment>
+)}
+{part === 0 && (
+  <div class="ci cp">
+    <Shot name="screens/evuli/chat" alt={steps[0].alt} class="ch" sizes="(max-width: 760px) 60vw, 25vw" />
+    <Shot name="screens/evuli/contact" class="pn" sizes="(max-width: 760px) 40vw, 16vw" />
+  </div>
+)}
+{typeof part === 'number' && part > 0 && (
+  <div class="ci">
+    <Shot name={`screens/evuli/${shots[part]}`} alt={steps[part].alt} class="sc" sizes={part === 4 ? '(max-width: 760px) 200vw, 95vw' : half} />
+    {part === 2 && <Shot name="screens/evuli/schedule-phone" class="tel" sizes="(max-width: 760px) 40vw, 12vw" />}
+  </div>
+)}
+{part === 'demo' && (
+  <Fragment>
+    <table>
+      <thead><tr>{demo.headers.map(h => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>
+        {rows.map(r => (
+          <tr data-r={r.clinic} class:list={[{ no: r.clinic !== 0 }]}>
+            <td>{demo.options[r.clinic]}</td>
+            <td><span>{r.patient}</span></td>
+            <td><span>{r.time}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="rs"><b aria-live="polite" data-n={JSON.stringify(demo.results)}>{demo.results[0]}</b><small>{demo.note}</small></p>
+  </Fragment>
+)}

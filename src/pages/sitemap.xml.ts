@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro'
 import { LANGS, href } from '../i18n'
-import { featured } from '../content/projects'
+import { projects } from '../content/projects'
 
 export const GET: APIRoute = ({ site }) => {
   const origin = site?.origin ?? ''
-  const paths = LANGS.flatMap(lang => [href(lang), ...featured.map(p => href(lang, `work/${p.slug}`))])
+  const paths = LANGS.flatMap(lang => [href(lang), ...projects.map(p => href(lang, `work/${p.slug}`))])
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(p => `  <url><loc>${origin}${p}</loc></url>`).join('\n')}

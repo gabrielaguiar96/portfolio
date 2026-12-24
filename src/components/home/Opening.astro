@@ -1,0 +1,48 @@
+---
+import { t, type Lang } from '../../i18n'
+import { projects } from '../../content/projects'
+import { site } from '../../content/site'
+import Backdrop from '../Backdrop.astro'
+import Header from '../Header.astro'
+import Icon from '../Icon.astro'
+import ProjectIcon from '../ProjectIcon.astro'
+import Scene from './Scene.astro'
+
+/** First screen: the sentence, the backdrop and the screens change together, one project at a time (scripts/home.ts). */
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const [first, second] = t(site.opening.headline, lang)
+---
+<section class="open" id="top">
+  {projects.map((p, i) => <div class:list={['world', `w-${p.slug}`, { on: i === 0 }]} data-w={i}><Backdrop slug={p.slug} /></div>)}
+  <header><Header lang={lang} path="" /></header>
+  <div class="say">
+    <h1>
+      <span>{first}</span> <span>{second}</span>{' '}
+      <span class="who">
+        {projects.map((p, i) => (
+          <span data-w={i} class:list={[{ on: i === 0 }]} style={`color:${p.tint}`}>
+            {p.home[lang].who.map(line => <Fragment><i><span>{line}</span></i>{' '}</Fragment>)}
+          </span>
+        ))}
+      </span>
+    </h1>
+    <p>{t(site.opening.text, lang)}</p>
+    <div class="act">
+      <a href={site.cv} target="_blank" rel="noopener">{t(site.ui.cv, lang)}</a>
+      <a href={`mailto:${site.email}`}>{t(site.ui.talk, lang)}</a>
+      <a href={site.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+    </div>
+  </div>
+  <Scene lang={lang} />
+  <nav class="strip" aria-label={t(site.ui.nav.work, lang)}>
+    {projects.map((p, i) => (
+      <a href={`#work-${p.slug}`} data-w={i} class:list={[{ on: i === 0 }]} style={`--c:${p.color}`}>
+        <ProjectIcon slug={p.slug} />
+        <span class="tx"><strong>{p.name}<Icon name="down" /></strong><em>{p.home[lang].audience}</em><small>{p.home[lang].line}</small></span>
+      </a>
+    ))}
+  </nav>
+</section>

@@ -1,0 +1,60 @@
+---
+import type { Lang } from '../../i18n'
+import { moveupPeople } from '../../content/projects/moveup-people'
+import Shot from '../Shot.astro'
+
+interface Props {
+  lang: Lang
+  part: 'hero' | 'demo' | number
+}
+const { lang, part } = Astro.props
+const { shotAlt, steps, demo } = moveupPeople.page[lang]
+
+/** Same anonymized people and roles as the screenshots. */
+const days = (n: number) => (lang === 'pt' ? `${n} dias` : `${n} days`)
+const october = (n: number) => (lang === 'pt' ? `${n} de out.` : `Oct ${n}`)
+const lists: [string, string][][] = [
+  [['Engineering Manager', days(64)], ['Senior Backend Engineer', days(54)], ['Product Designer', days(39)], ['Data Analyst', days(29)]],
+  [['Tiago Holanda', october(1)], ['Nina Isidoro', october(5)], ['Zoe Weber', october(12)]],
+  [['Otávio Rossi', october(4)], ['Felipe Holanda', october(11)], ['Mateo Nunes', october(19)]],
+  [['Elisa Duarte', october(1)], ['Felipe Silva', october(6)], ['Elisa Moreau', october(8)], ['Victor Jardim', october(15)], ['Clara Keller', october(20)]],
+]
+/** Width of the card in its box, and width/height of the picture for the rounded corners. */
+const card = (width: number, ratio: number) => `--w0:${width}%;--ar:${ratio}`
+const third = ['probation', 'time-off', 'leaving']
+const ratio = [1.59, 1.41, 1.61]
+---
+{part === 'hero' && <Shot name="screens/moveup-people/home" alt={shotAlt} class="win" sizes="(max-width: 1040px) 94vw, 59vw" first />}
+{part === 0 && (
+  <div class="ci cp fx cl">
+    <Shot name="screens/moveup-people/stalled-card" alt={steps[0].alt} class="pc" style={card(80, 1.96)} sizes="(max-width: 760px) 75vw, 31vw" />
+    <Shot name="screens/moveup-people/waiting" class="pc" style={card(80, 3.04)} sizes="(max-width: 760px) 75vw, 31vw" />
+  </div>
+)}
+{part === 1 && (
+  <div class="ci cp fx ob">
+    <div class="ts">
+      {['progress', 'starting', 'buddy'].map(n => <Shot name={`screens/moveup-people/tile-${n}`} class="pc" style={card(100, 2.93)} />)}
+    </div>
+    <Shot name="screens/moveup-people/needs-attention" alt={steps[1].alt} class="pc" style={card(45, 0.875)} sizes="(max-width: 760px) 78vw, 26vw" />
+  </div>
+)}
+{typeof part === 'number' && part > 1 && (
+  <div class="ci cp fx bx">
+    <Shot name={`screens/moveup-people/${third[part - 2]}`} alt={steps[part].alt} class="pc" style={card(88, ratio[part - 2])} sizes="(max-width: 760px) 84vw, 28vw" />
+  </div>
+)}
+{part === 'demo' && (
+  <Fragment>
+    <div class="vs" aria-live="polite">
+      {lists.map((rows, i) => (
+        <div data-v={i} class:list={['qa', { on: i === 0 }]}>
+          <p class="q1">{demo.questions[i]}</p>
+          <p class="a1">{demo.answers[i]}</p>
+          <ul>{rows.map(([name, when]) => <li><span>{name}</span><b>{when}</b></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="rs"><small>{demo.note}</small></p>
+  </Fragment>
+)}

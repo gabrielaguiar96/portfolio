@@ -1,0 +1,46 @@
+---
+import { href, t, type Lang } from '../../i18n'
+import type { Project } from '../../content/types'
+import { site } from '../../content/site'
+import Backdrop from '../Backdrop.astro'
+import Icon from '../Icon.astro'
+import Shot from '../Shot.astro'
+
+interface Props {
+  project: Project
+  lang: Lang
+  index: number
+}
+const { project: p, lang, index } = Astro.props
+const text = p.home[lang]
+/** Main screen and the smaller one on top of it. */
+const shots: Record<string, { main: string; over?: string; as?: string }> = {
+  evuli: { main: 'evuli/results', over: 'evuli/chat-phone', as: 'tel' },
+  'moveup-people': { main: 'moveup-people/home' },
+  'sou-leao': { main: 'sou-leao/home', over: 'sou-leao/stats-phone', as: 'tel' },
+  linea: { main: 'linea/open-wide', over: 'linea/open-bar', as: 'lb' },
+  xone: { main: 'xone/change-266', over: `xone/release-${lang}`, as: 'card' },
+}
+const shot = shots[p.slug]
+---
+<section id={`work-${p.slug}`} class={`pj p-${p.slug}`} data-p={index} tabindex="-1" style={`--c:${p.color};--w:${p.tint}`} aria-labelledby={`name-${p.slug}`}>
+  {p.slug !== 'linea' && <Backdrop slug={p.slug} />}
+  <div class="tt">
+    <p class="nm" id={`name-${p.slug}`}>{p.name}<i>{t(p.status, lang)}</i></p>
+    <h2><span>{text.title[0]}</span> <span>{text.title[1]}</span></h2>
+    <dl>
+      <div><dt>{text.beforeLabel}</dt><dd>{text.before}</dd></div>
+      <div><dt>{text.builtLabel}</dt><dd>{text.built}</dd></div>
+    </dl>
+    <ul>{text.numbers.map(([value, label]) => <li><b>{value}</b> {label}</li>)}</ul>
+    <div class="act">
+      <a href={href(lang, `work/${p.slug}`)}>{t(site.ui.seeProject, lang)}</a>
+      {p.code && <a href={p.code} target="_blank" rel="noopener"><Icon name="github" />{text.code}</a>}
+    </div>
+    {text.note && <small set:html={text.note} />}
+  </div>
+  <div class="shots">
+    <Shot name={`screens/${shot.main}`} alt={lang === 'pt' ? `Tela do ${p.name}` : `${p.name} screen`} class="win" sizes="(max-width: 1040px) 94vw, 66vw" />
+    {shot.over && <Shot name={`screens/${shot.over}`} class={shot.as} sizes="(max-width: 760px) 75vw, 32vw" />}
+  </div>
+</section>

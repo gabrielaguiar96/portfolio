@@ -1,0 +1,14 @@
+---
+/** Project mark drawn in the current fill colour. */
+interface Props {
+  slug: string
+  class?: string
+  viewBox?: string
+}
+const files = import.meta.glob<string>('../assets/marks/*.svg', { eager: true, query: '?raw', import: 'default' })
+const { slug, class: cls, viewBox } = Astro.props
+const raw = files[`../assets/marks/${slug}.svg`]
+const shape = raw.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '')
+const box = viewBox ?? raw.match(/viewBox="([^"]+)"/)![1]
+---
+<svg class={cls} viewBox={box} aria-hidden="true" set:html={shape} />

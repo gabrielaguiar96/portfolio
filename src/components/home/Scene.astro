@@ -1,0 +1,116 @@
+---
+import type { Lang } from '../../i18n'
+import { projects } from '../../content/projects'
+import Shot from '../Shot.astro'
+
+/**
+ * Screens of each project next to the opening text.
+ * `place` uses px on an 830 x 694 stage that scales with the window (--v). Phones get their own arrangement, in real px.
+ */
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+
+type Frame = {
+  shot: string
+  /** Order of entrance. */
+  n: number
+  place: string
+  /** Rotation, and how far the frame follows the pointer. */
+  turn: string
+  follow?: number
+  phone?: boolean
+  /** Thin light edge, for dark screens. */
+  edge?: boolean
+  /** Left out when a phone screen is too short. */
+  low?: boolean
+}
+type Set = { back: Frame[]; front: Frame[]; phone: Frame[] }
+
+const sets: Record<string, Set> = {
+  evuli: {
+    back: [{ shot: 'evuli/board', n: 0, place: 'left:64px;top:16px;width:880px', turn: '2.5deg', follow: -8 }],
+    front: [
+      { shot: 'evuli/chat', n: 1, place: 'left:20px;bottom:36px;width:326px', turn: '-3deg', follow: 16 },
+      { shot: 'evuli/results-phone', n: 2, place: 'right:64px;bottom:-150px;width:276px', turn: '4deg', follow: 22, phone: true },
+    ],
+    phone: [
+      { shot: 'evuli/chat', n: 1, place: 'left:calc(50% - 175px);top:30px;width:198px;--rad:11px', turn: '-3deg' },
+      { shot: 'evuli/results-phone', n: 2, place: 'left:calc(50% + 13px);top:10px;width:152px', turn: '4deg', phone: true },
+    ],
+  },
+  'moveup-people': {
+    back: [{ shot: 'moveup-people/board', n: 0, place: 'left:84px;top:16px;width:900px', turn: '2.5deg', follow: -8, edge: true }],
+    front: [
+      { shot: 'moveup-people/probation', n: 1, place: 'left:-6px;bottom:46px;width:396px', turn: '-3deg', follow: 16, edge: true },
+      { shot: 'moveup-people/stalled', n: 2, place: 'right:54px;bottom:40px;width:368px', turn: '3deg', follow: 22, edge: true },
+    ],
+    phone: [
+      { shot: 'moveup-people/probation', n: 1, place: 'left:calc(50% - 142px);top:12px;width:284px;--rad:12px', turn: '-2.5deg', edge: true },
+      { shot: 'moveup-people/stalled', n: 2, place: 'left:calc(50% - 66px);top:210px;width:228px;--rad:11px', turn: '3deg', edge: true, low: true },
+    ],
+  },
+  'sou-leao': {
+    back: [{ shot: 'sou-leao/stats-phone', n: 0, place: 'left:126px;top:30px;width:282px', turn: '-4deg', follow: -8, phone: true }],
+    front: [
+      { shot: 'sou-leao/home-phone', n: 1, place: 'right:72px;top:20px;width:296px', turn: '4deg', follow: 12, phone: true },
+      { shot: 'sou-leao/next-match-card', n: 2, place: 'left:12px;bottom:51px;width:404px', turn: '-3deg', follow: 22 },
+    ],
+    phone: [
+      { shot: 'sou-leao/home-phone', n: 1, place: 'left:calc(50% + 13px);top:12px;width:152px', turn: '4deg', phone: true },
+      { shot: 'sou-leao/next-match-card', n: 2, place: 'left:calc(50% - 175px);top:30px;width:198px;--rad:11px', turn: '-3deg' },
+    ],
+  },
+  linea: {
+    back: [{ shot: 'linea/open-wide', n: 0, place: 'left:6px;top:34px;width:640px;--rad:18px', turn: '-3deg', follow: -8, edge: true }],
+    front: [
+      { shot: 'linea/open-column', n: 1, place: 'right:52px;top:120px;width:300px;--rad:21px', turn: '4deg', follow: 12, edge: true },
+      { shot: 'linea/open-bar', n: 2, place: 'left:20px;bottom:62px;width:486px;--rad:31px', turn: '-3deg', follow: 24, edge: true },
+    ],
+    phone: [
+      { shot: 'linea/open-wide', n: 0, place: 'left:calc(50% - 175px);top:20px;width:236px;--rad:9px', turn: '-3deg', edge: true },
+      { shot: 'linea/open-column', n: 1, place: 'left:calc(50% + 35px);top:8px;width:134px;--rad:10px', turn: '4deg', edge: true },
+      { shot: 'linea/open-bar', n: 2, place: 'left:calc(50% - 160px);top:238px;width:320px;--rad:21px', turn: '-3deg', edge: true, low: true },
+    ],
+  },
+  xone: {
+    back: [{ shot: 'xone/change-241', n: 0, place: 'left:40px;top:24px;width:860px', turn: '2.5deg', follow: -8, edge: true }],
+    front: [
+      { shot: `xone/release-${lang}`, n: 1, place: 'left:4px;bottom:84px;width:292px', turn: '3deg', follow: 12 },
+      { shot: `xone/merged-${lang}`, n: 2, place: 'right:64px;bottom:26px;width:416px', turn: '-3deg', follow: 20 },
+    ],
+    phone: [
+      { shot: `xone/merged-${lang}`, n: 1, place: 'left:calc(50% - 146px);top:12px;width:292px;--rad:12px', turn: '-2.5deg' },
+      { shot: 'xone/change-241', n: 2, place: 'left:calc(50% - 120px);top:212px;width:430px;--rad:11px', turn: '2.5deg', edge: true, low: true },
+    ],
+  },
+}
+/** Turns every px into a share of the stage. */
+const scaled = (css: string) => css.replace(/(-?[\d.]+)px/g, 'calc($1*var(--v))')
+const width = (f: Frame) => Number(f.place.match(/width:(\d+)px/)![1])
+const style = (f: Frame, css: string) => `--n:${f.n};${css};--r:${f.turn}${f.follow ? `;--k:${f.follow}` : ''}`
+---
+<div class="scene" aria-hidden="true">
+  {(['back', 'front'] as const).map(layer =>
+    projects.map((p, i) => (
+      <div class:list={['set', layer, { on: i === 0 }]} data-w={i}>
+        <div class="dk">
+          {sets[p.slug][layer].map(f => (
+            <div class:list={['f', { ph: f.phone }]} style={style(f, scaled(f.place))}>
+              <Shot name={`screens/${f.shot}`} class={f.edge ? 'esc' : undefined} sizes={`${Math.ceil(width(f) / 13)}vw`} />
+            </div>
+          ))}
+        </div>
+        <div class="mo">
+          {layer === 'front' &&
+            sets[p.slug].phone.map(f => (
+              <div class:list={['f', { ph: f.phone, lo: f.low }]} style={style(f, f.place)}>
+                <Shot name={`screens/${f.shot}`} class={f.edge ? 'esc' : undefined} sizes={`${width(f)}px`} />
+              </div>
+            ))}
+        </div>
+      </div>
+    )),
+  )}
+</div>

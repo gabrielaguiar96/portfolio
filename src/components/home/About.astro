@@ -1,0 +1,71 @@
+---
+import type { Lang } from '../../i18n'
+import { about } from '../../content/about'
+import { site } from '../../content/site'
+import Shot from '../Shot.astro'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const text = about[lang]
+
+/** Bars of the timeline, in decimal years, one row per item of `career`. */
+type Bar = { from: number; to: number; kind: 'study' | 'hr' | 'products' }
+const bars: Bar[][] = [
+  [
+    { from: 2014, to: 2019.95, kind: 'study' },
+    { from: 2021, to: 2022.95, kind: 'study' },
+  ],
+  [{ from: 2015, to: 2019.95, kind: 'study' }],
+  [{ from: 2020, to: 2021.83, kind: 'hr' }],
+  [{ from: 2021.85, to: 2024.37, kind: 'hr' }],
+  [{ from: 2024.37, to: 2025.15, kind: 'hr' }],
+  [{ from: 2025.17, to: 2026.72, kind: 'hr' }],
+  [{ from: 2026.17, to: 2026.98, kind: 'products' }],
+]
+const START = 2014
+const END = 2027
+const share = (years: number) => `${((years / (END - START)) * 100).toFixed(2)}%`
+const color = { study: 'e', hr: 'r', products: 'p' }
+---
+<section class="sb" id="about" data-p="5" tabindex="-1" aria-labelledby="about-title">
+  <div class="eu">
+    <div class="q">
+      <Shot name="me/portrait" alt={text.photoAlt} />
+      <h2 id="about-title"><span>{text.title[0]}</span> <span>{text.title[1]}</span></h2>
+    </div>
+    {text.paragraphs.map(p => <p>{p}</p>)}
+    <div class="act">
+      <a href={site.cv} target="_blank" rel="noopener">{text.cv}</a>
+      <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="tl">
+    <h3>{text.careerTitle}</h3>
+    <div class="ax" aria-hidden="true">
+      <div>{[2014, 2016, 2018, 2020, 2022, 2024, 2026].map(year => <i style={`left:${share(year - START)}`}>{year}</i>)}</div>
+    </div>
+    <ol>
+      {text.career.map((job, i) => (
+        <li>
+          <div class="rt"><strong>{job.role}</strong><span>{job.where}</span><small>{job.note}</small></div>
+          <div class="rb" aria-hidden="true">
+            {bars[i].map(b => <b class={color[b.kind]} style={`left:${share(b.from - START)};width:${share(b.to - b.from)};--n:${i}`} />)}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="mn">
+    <h3>{text.alsoTitle}</h3>
+    <div class="gb">
+      <div class="gi">
+        <Shot name="screens/gridblast/menu" alt={text.game.menuAlt} sizes="(max-width: 1040px) 60vw, 30vw" />
+        <Shot name="screens/gridblast/match" alt={text.game.matchAlt} />
+      </div>
+      <p class="gt"><strong>{text.game.name}</strong><i>{text.game.status}</i><span>{text.game.text}</span></p>
+    </div>
+    <ul>{text.also.map(x => <li><strong>{x.name}</strong><i>{x.status}</i><span>{x.text}</span></li>)}</ul>
+  </div>
+</section>
