@@ -2,216 +2,185 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Gabriel Aguiar Fernandes — CV</title>
+<title>Gabriel Aguiar Fernandes: CV</title>
 <style>
-  @font-face { font-family: 'SG'; src: url('../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 300 700; }
-  @font-face { font-family: 'IN'; src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'D'; src: url('../node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; }
+  @font-face { font-family: 'T'; src: url('../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; }
   @page { size: A4; margin: 0; }
-  :root { --bg: #08090d; --fg: #f3f5fa; --fg2: #b4bacb; --fg3: #7c8397; --line: rgb(255 255 255 / .1); --accent: #8b98ff; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); }
-  body { font: 400 10.4px/1.55 'IN', system-ui, sans-serif; color: var(--fg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 11.6px/1.5 'T', system-ui, sans-serif; color: #12151b; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; text-decoration: none; }
-  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; padding: 15mm 15mm 12mm; display: flex; flex-direction: column; page-break-after: always; background: radial-gradient(90% 45% at 100% 0%, #161c3d 0%, transparent 70%), var(--bg); }
-  .page:last-child { page-break-after: auto; }
-  .label { font: 600 7.6px/1 'IN'; letter-spacing: .18em; text-transform: uppercase; color: var(--fg3); }
-  h1, h2, h3 { font-family: 'SG', 'IN', sans-serif; font-weight: 600; letter-spacing: -0.03em; }
+  svg, img { display: block; }
+  ul { list-style: none; }
+  h1, h2, h3 { font-family: 'D', sans-serif; font-weight: 700; letter-spacing: -.035em; }
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .ic { display: block; flex: none; width: 34px; height: 34px; border-radius: 9px; overflow: hidden; border: 1px solid rgb(255 255 255 / .38); }
+  .ic svg, .ic img { width: 100%; height: 100%; fill: #fff; }
+  .shot { position: absolute; display: block; border: 1px solid rgb(10 15 31 / .28); border-radius: 9px; }
+  .phone { border: 5px solid #10131a; border-radius: 20px; }
 
-  /* Header */
-  .sphere { position: absolute; right: -30mm; top: -34mm; width: 120mm; height: 120mm; pointer-events: none; }
-  header { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 6mm; align-items: center; }
-  .me { width: 20mm; height: 20mm; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
-  .name { font-size: 27px; line-height: 1; }
-  .role { margin-top: 5px; font-size: 11px; color: var(--fg2); }
-  .contact { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 9.6px; color: var(--fg2); }
-  .contact a { color: var(--fg); border-bottom: 1px solid rgb(139 152 255 / .45); }
-  .qr { display: grid; justify-items: center; gap: 4px; }
-  .qr div { width: 22mm; background: #fff; padding: 5px; border-radius: 8px; }
-  .qr svg { display: block; width: 100%; height: auto; }
-  .qr span { font-size: 7.4px; color: var(--fg3); }
+  /* Page 1: opening */
+  .open { position: relative; height: 372px; overflow: hidden; background: #0f46d6; color: #fff; }
+  .glyph { position: absolute; left: 330px; top: 128px; width: 470px; fill: #2a6cf5; }
+  .who { position: absolute; left: 48px; top: 34px; display: flex; align-items: center; gap: 14px; }
+  .who img { width: 60px; height: 60px; border-radius: 50%; }
+  .who h1 { font-size: 25px; line-height: 1; }
+  .who p { margin-top: 4px; font-size: 12.4px; line-height: 1.2; }
+  .who p + p { margin-top: 2px; color: #dce8ff; }
+  .big { position: absolute; left: 46px; top: 130px; font: 700 56px/.97 'D'; letter-spacing: -.045em; }
+  .big span { display: block; }
+  .big span + span { color: #c5dcff; }
+  .sum { position: absolute; left: 48px; top: 258px; width: 356px; font-size: 12.8px; line-height: 1.5; }
+  .contact { position: relative; margin-top: -1px; display: flex; justify-content: space-between; align-items: center; height: 46px; padding: 0 48px; background: #0a2f9e; color: #fff; font-size: 11.6px; font-weight: 500; }
+  .contact a { border-bottom: 1px solid rgb(255 255 255 / .5); line-height: 1.35; }
 
-  .intro { position: relative; margin-top: 9mm; display: grid; gap: 10px; }
-  .headline { font-size: 26px; line-height: 1.05; max-width: 20ch; color: #fff; font-family: 'SG'; font-weight: 600; letter-spacing: -0.04em; }
-  .summary { font-size: 11.2px; line-height: 1.6; color: #d3d8e4; max-width: 150mm; }
+  /* Page 1: record */
+  .record { flex: 1; display: grid; grid-template-columns: 404px 1fr; gap: 46px; padding: 34px 48px 0; }
+  .record h2 { font-size: 21px; line-height: 1; color: #0f46d6; }
+  .job { margin-top: 14px; }
+  .job h3 { font-size: 15.4px; line-height: 1.15; letter-spacing: -.02em; }
+  .job .when { margin-top: 2px; font-size: 11px; color: #535b69; }
+  .job ul { margin-top: 5px; }
+  .job li { position: relative; padding-left: 12px; }
+  .job li + li { margin-top: 2px; }
+  .job li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 1.5px; background: #0f46d6; }
+  .more { margin-top: 20px; }
+  .also { margin-top: 9px; }
+  .also b { font-weight: 600; }
+  .side section + section { margin-top: 29px; }
+  .side h2 + p { margin-top: 11px; }
+  .side p + p { margin-top: 7px; }
+  .side b { display: block; font-weight: 600; }
+  .qr { display: flex; align-items: center; gap: 14px; margin-top: 31px; padding: 13px; border-radius: 12px; background: #eaf1ff; }
+  .qr svg { width: 68px; height: 68px; flex: none; }
+  .qr div { border: 5px solid #fff; border-radius: 6px; background: #fff; }
+  .qr p { font-size: 11.6px; line-height: 1.4; }
+  .qr b { font: 700 15px/1.15 'D'; letter-spacing: -.02em; }
 
-  .stats { margin-top: 8mm; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .stats div { padding: 10px 0; }
-  .stats div + div { padding-left: 14px; border-left: 1px solid var(--line); }
-  .stats b { display: block; font: 600 22px/1 'SG'; letter-spacing: -0.03em; }
-  .stats span { display: block; margin-top: 4px; font-size: 8.8px; color: var(--fg2); line-height: 1.35; max-width: 34mm; }
-
-  /* Projects */
-  .section { margin-top: 11mm; display: flex; align-items: baseline; justify-content: space-between; }
-  .section h2 { font-size: 15px; }
-  .project { --c: var(--accent); margin-top: 10mm; display: grid; grid-template-columns: 88mm 1fr; gap: 7mm; align-items: center; }
-  .project.flip { grid-template-columns: 1fr 88mm; }
-  .project.flip .visual { order: 2; }
-  .visual { position: relative; height: 60mm; border-radius: 12px; overflow: hidden; background: var(--vbg, #0b0d14); }
-  .visual img.full { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-  .fan { position: absolute; inset: 0; }
-  .fan img { position: absolute; top: 50%; left: 50%; width: 30mm; border-radius: 7px; border: 1px solid #3a4160; }
-  .fan img:nth-child(1) { transform: translate(-128%, -47%) rotate(-7deg) scale(.9); }
-  .fan img:nth-child(2) { z-index: 2; transform: translate(-50%, -50%); }
-  .fan img:nth-child(3) { transform: translate(28%, -47%) rotate(7deg) scale(.9); }
-  .text .head { display: flex; align-items: center; gap: 10px; }
-  .text h3 { font-size: 17px; line-height: 1; }
-  .status { font-size: 7.6px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); display: inline-flex; align-items: center; gap: 5px; }
-  .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--dot, #3ddc97); }
-  .pitch { margin-top: 6px; font-size: 11px; line-height: 1.45; color: #e3e7f0; }
-  .text ul { margin-top: 7px; list-style: none; display: grid; gap: 4px; }
-  .text li { position: relative; padding-left: 12px; font-size: 9.9px; line-height: 1.45; color: var(--fg2); }
-  .text li::before { content: ''; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; border-radius: 1.5px; background: var(--c); }
-  .facts { margin-top: 8px; font-size: 9px; color: var(--fg3); }
-  .facts b { color: var(--fg); font-weight: 600; }
-  .facts a { color: var(--fg); border-bottom: 1px solid var(--c); }
-
-  /* Page 2 */
-  .grid2 { margin-top: 10mm; flex: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 10mm; min-height: 0; padding-top: 7mm; border-top: 1px solid var(--line); }
-  .jobs { display: grid; gap: 5mm; align-content: start; margin-top: 4mm; }
-  .job h3 { font-size: 12.5px; }
-  .job h3 span { color: var(--fg2); font-weight: 500; }
-  .job .when { font-size: 8.8px; color: var(--fg3); margin-top: 2px; }
-  .job p { margin-top: 4px; font-size: 9.9px; color: var(--fg2); line-height: 1.5; }
-  .side { display: grid; gap: 5.5mm; align-content: start; }
-  .side h4 { margin-bottom: 6px; }
-  .side p { font-size: 9.9px; color: var(--fg2); line-height: 1.5; }
-  .side p + p { margin-top: 3px; }
-  .side p b { color: var(--fg); font-weight: 600; }
-  .foot { margin-top: auto; padding-top: 5mm; display: flex; justify-content: space-between; font-size: 7.6px; color: var(--fg3); }
-  .credit { font-size: 7px; color: var(--fg3); margin-top: 3mm; }
+  /* Page 2: one block per project, in its color */
+  .work { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 344px 366px 366px; }
+  .p { position: relative; overflow: hidden; margin: 0 -1px -1px 0; background: var(--c); color: #fff; padding: 30px 0 0 32px; }
+  .p.wide { grid-column: 1 / -1; padding-left: 48px; }
+  .p:nth-child(even) { padding-left: 48px; }
+  .p header { display: flex; align-items: center; gap: 11px; font: 700 18px/1 'D'; letter-spacing: -.025em; }
+  .p header small { display: block; margin-top: 4px; font: 500 10.6px/1 'T'; letter-spacing: 0; }
+  .p h2 { margin-top: 16px; font-size: 27px; line-height: 1; }
+  .p.wide h2 { margin-top: 24px; font-size: 40px; }
+  .p h2 span { display: block; }
+  .p h2 span + span { color: var(--t); }
+  .p .say { margin-top: 10px; width: 312px; line-height: 1.45; }
+  .p.wide .say { margin-top: 13px; width: 300px; font-size: 12.4px; }
+  .p .num { margin-top: 8px; font-size: 11.4px; font-weight: 600; color: var(--t); }
+  .p .num a { border-bottom: 1px solid currentColor; }
+  .foot { position: relative; height: 47px; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 48px; background: #12151b; color: #d5d9e1; font-size: 9.6px; line-height: 1.4; }
+  .foot a { color: #fff; font-weight: 600; font-size: 11.4px; }
 </style>
 </head>
 <body>
 
-<!-- ================= PAGE 1 ================= -->
 <section class="page">
-  <svg class="sphere" viewBox="0 0 1000 1000" aria-hidden="true">{{SPHERE}}</svg>
-
-  <header>
-    <img class="me" src="img/me.jpg" alt="Gabriel Aguiar Fernandes" />
-    <div>
-      <h1 class="name">Gabriel Aguiar Fernandes</h1>
-      <div class="role">AI Builder · Product &amp; process automation · People Ops background</div>
-      <div class="contact">
-        <a href="mailto:gabrielaguiar96@gmail.com">gabrielaguiar96@gmail.com</a>
-        <a href="https://www.linkedin.com/in/gabriel-aguiar-fernandes">linkedin.com/in/gabriel-aguiar-fernandes</a>
-        <a href="https://github.com/gabrielaguiar96">github.com/gabrielaguiar96</a>
-        <a href="https://gabrielaguiar.app">gabrielaguiar.app</a>
-        <span>Fortaleza, Brazil · UTC-3 · Remote</span>
-      </div>
-    </div>
-    <a class="qr" href="https://gabrielaguiar.app"><div>{{QR}}</div><span>Portfolio</span></a>
-  </header>
-
-  <div class="intro">
-    <p class="headline">I build the software <span style="color:#aeb8ff">people actually use.</span></p>
-    <p class="summary">Psychologist and HR lead turned builder. Since early 2026 I ship production software with AI coding agents, solo and end to end. Seven years running People Operations taught me to map messy workflows with the people who live them. Now I turn those maps into systems used every day.</p>
+  <div class="open" data-box>
+    {{glyph:evuli}}
+    <img class="shot" style="left:478px;top:44px;width:520px" src="{{img:screens/evuli/board:520}}" alt="By Evuli sales board" />
+    <img class="shot phone" style="left:584px;top:108px;width:162px" src="{{img:screens/evuli/results-phone:162}}" alt="By Evuli results on a phone" />
+    <div class="who"><img src="{{img:me/portrait:54}}" alt="Gabriel Aguiar Fernandes" /><div><h1>Gabriel Aguiar Fernandes</h1><p>AI Builder. Psychologist, 7 years in People Ops.</p><p>Fortaleza, Brazil (UTC-3). Open to remote work.</p></div></div>
+    <p class="big"><span>I build the</span><span>whole product.</span></p>
+    <p class="sum">Research, design, code, launch and support, with AI coding agents. I know how a company works from the inside, and I start with the people who will use the product.</p>
+  </div>
+  <div class="contact" data-box>
+    <a href="https://gabrielaguiar.app/en/">gabrielaguiar.app</a>
+    <a href="mailto:gabrielaguiar96@gmail.com">gabrielaguiar96@gmail.com</a>
+    <a href="https://www.linkedin.com/in/gabriel-aguiar-fernandes">linkedin.com/in/gabriel-aguiar-fernandes</a>
+    <a href="https://github.com/gabrielaguiar96">github.com/gabrielaguiar96</a>
   </div>
 
-  <div class="stats">
-    <div><b>4</b><span>products built solo, end to end</span></div>
-    <div><b>15</b><span>clinic units running on By Evuli</span></div>
-    <div><b>25+</b><span>integrations: payments, WhatsApp, Slack, LLMs</span></div>
-    <div><b>7 yrs</b><span>People Ops in companies scaling 30 → 200+</span></div>
-  </div>
-
-  <div class="section"><h2>Selected work</h2><span class="label">Designed, built and run by me</span></div>
-
-  <article class="project" style="--c:#3d7bff">
-    <div class="visual"><img class="full" src="img/evuli-crm.jpg" alt="By Evuli CRM with AI-suggested WhatsApp reply" /></div>
-    <div class="text">
-      <div class="head"><h3>By Evuli</h3><span class="status">Live · client</span></div>
-      <p class="pitch">The operating system of a clinic franchise network: onboarding, hiring, CRM, WhatsApp, finance and reports in one product.</p>
-      <ul>
-        <li>Replaced a spreadsheet CRM with one WhatsApp-integrated system.</li>
-        <li>AI suggests replies, scores deals and plans the next step.</li>
-        <li>Each clinic's data isolated in the database; payments and invoices built in.</li>
-      </ul>
-      <p class="facts"><b>15</b> units · <b>370+</b> migrations · <a href="https://byevuli.com.br">byevuli.com.br</a></p>
-    </div>
-  </article>
-
-  <article class="project flip" style="--c:#7d95ff">
-    <div class="visual" style="--vbg: radial-gradient(120% 120% at 50% 30%, #2b3670 0%, #12162a 55%, #0b0d14 100%)"><div class="fan"><img src="img/linea-instrumental.jpg" alt="" /><img src="img/linea-mode-col.jpg" alt="Linea synced lyrics" /><img src="img/linea-queue.jpg" alt="" /></div></div>
-    <div class="text">
-      <div class="head"><h3>Linea</h3><span class="status" style="--dot:#8fa2ff">Own product · open-source rebuild</span></div>
-      <p class="pitch">A desktop app that shows synced lyrics for whatever you're playing. The first version's closed beta (macOS, Windows) is being wound down; I'm rebuilding Linea as open source.</p>
-      <ul>
-        <li>Rust core with native overlays: Swift on macOS, DirectComposition on Windows.</li>
-        <li>On-device speech recognition timed every word; no audio left the machine.</li>
-        <li>Beta pipeline with update control and automated QA.</li>
-      </ul>
-      <p class="facts"><b>67k</b> lines of Rust · <b>2</b> native hosts · <b>5</b> lyric sources</p>
-    </div>
-  </article>
-
-  <div class="foot"><span>Gabriel Aguiar Fernandes</span><span>1 / 2</span></div>
-</section>
-
-<!-- ================= PAGE 2 ================= -->
-<section class="page">
-  <article class="project" style="--c:#e2408a; margin-top: 0">
-    <div class="visual"><img class="full" src="img/moveup.jpg" alt="MoveUp People dashboard (anonymized)" /></div>
-    <div class="text">
-      <div class="head"><h3>MoveUp People</h3><span class="status" style="--dot:#ffc657">Internal system</span></div>
-      <p class="pitch">A complete HR platform, hiring to offboarding, built by the People Ops lead who used it every day.</p>
-      <ul>
-        <li>Mapped each HR workflow, redesigned it, then built it.</li>
-        <li>AI candidate scoring and CV analysis; Slack and DocuSign built in.</li>
-        <li>Replaced paid tools for a fully remote company of up to 200+ people.</li>
-      </ul>
-      <p class="facts"><b>105</b> pages · <b>644</b> API routes · <b>324</b> migrations</p>
-    </div>
-  </article>
-
-  <article class="project flip" style="--c:#e8353c">
-    <div class="visual"><img class="full" src="img/souleao.jpg" alt="Sou Leão home page" /></div>
-    <div class="text">
-      <div class="head"><h3>Sou Leão</h3><span class="status">Live · public</span></div>
-      <p class="pitch">An AI-run newsroom for Fortaleza Esporte Clube fans: news, live matches and stats, around the clock.</p>
-      <ul>
-        <li>Finds the news, writes it, fact-checks it and publishes on its own.</li>
-        <li>Live match pages refresh every minute.</li>
-        <li>Picks cheaper or stronger models per task to keep costs low.</li>
-      </ul>
-      <p class="facts"><b>14</b> scheduled jobs · <a href="https://www.souleao.com.br">souleao.com.br</a></p>
-    </div>
-  </article>
-
-  <div class="grid2">
+  <div class="record" data-box>
     <div>
-      <span class="label">Experience</span>
-      <div class="jobs">
-        <div class="job"><h3>AI Builder <span>· Independent</span></h3><div class="when">Mar 2026 — now</div>
-          <p>Building and running By Evuli (client) and Sou Leão with AI coding agents, automated tests and zero-downtime deploys. Rebuilding Linea as open source and helping maintain xone.</p></div>
-        <div class="job"><h3>People Operations Specialist <span>· MoveUp Media</span></h3><div class="when">Mar 2025 — Sep 2026 · Remote, international</div>
-          <p>Ran People Ops alone through growth (~50 → 200+) and restructuring (~65). Built MoveUp People and internal AI tools along the way.</p></div>
-        <div class="job"><h3>Talent Engagement Specialist <span>· Diageo</span></h3><div class="when">May 2024 — Feb 2025 · Brazil &amp; LatAm</div>
-          <p>Hundreds of hires across five countries, 1–2 week time-to-hire.</p></div>
-        <div class="job"><h3>HR Manager <span>· Odds Scanner</span></h3><div class="when">Nov 2021 — May 2024 · Malta, remote</div>
-          <p>First People hire at 30 employees; built every process as the company grew to 200+.</p></div>
-      </div>
+      <h2>Experience</h2>
+      <div class="job"><h3>AI Builder, independent</h3><p class="when">Mar 2026 to now. Remote</p>
+        <ul>
+          <li>Build and run By Evuli (client) and Sou Leão, solo and end to end.</li>
+          <li>Automated tests, zero-downtime deploys and encrypted backups.</li>
+          <li>Rebuilding Linea as open source and helping maintain xone.</li>
+        </ul></div>
+      <div class="job"><h3>People Operations Specialist, MoveUp Media</h3><p class="when">Mar 2025 to Sep 2026. Remote, international</p>
+        <ul>
+          <li>Ran People Ops through growth from about 50 to 200+ people, and the restructuring that followed.</li>
+          <li>Built MoveUp People, the company’s HR system, while doing the job.</li>
+        </ul></div>
+      <div class="job"><h3>Talent Engagement Specialist, Diageo</h3><p class="when">May 2024 to Feb 2025. Brazil and Latin America</p>
+        <ul>
+          <li>Hundreds of hires for the Brazil plant, with a 1 to 2 week time-to-hire.</li>
+          <li>Supported hiring in five Latin American countries.</li>
+        </ul></div>
+      <div class="job"><h3>HR Manager, Odds Scanner</h3><p class="when">Nov 2021 to May 2024. Malta, remote</p>
+        <ul>
+          <li>First HR hire at 30 people. Built HR from scratch as it grew to 200+.</li>
+        </ul></div>
+      <div class="job"><h3>HR Assistant, Oowlish</h3><p class="when">Jun 2020 to Nov 2021. Remote</p>
+        <ul>
+          <li>Hiring paperwork, offboarding, benefits and timesheets.</li><li>Before that, 2018 to 2019: organizational psychology intern at UNIFOR and Pedagogical Coordinator at CNA Idiomas.</li>
+        </ul></div>
+      <h2 class="more">Also built</h2>
+      <p class="also"><b>GridBlast</b>, a browser bomb game, in progress. <b>MoveUp League</b>, company engagement run like a sports league, with a Slack bot. <b>MoveUp Arcade</b>, sports mini-games inside news sites.</p>
     </div>
     <div class="side">
-      <div><h4 class="label">Skills</h4>
-        <p><b>AI:</b> Claude Code, Codex, Cursor, agents, LLM integration, model routing and cost.</p>
-        <p><b>Product:</b> TypeScript, React, Next.js, Postgres, Supabase, Rust, Swift.</p>
-        <p><b>Delivery:</b> Cloudflare, Docker, GitHub Actions, Playwright.</p>
-        <p><b>Process:</b> workflow mapping and redesign with stakeholders.</p></div>
-      <div><h4 class="label">Education</h4>
-        <p><b>MBA, People Management</b> · UNIFOR, 2022</p>
-        <p><b>B.Sc. Psychology</b> · UNIFOR, 2019</p></div>
-      <div><h4 class="label">Languages</h4>
-        <p><b>Portuguese</b> native · <b>English</b> fluent</p></div>
-      <div><h4 class="label">Open source</h4>
-        <p><b><a href="https://github.com/dlundqvist/xone">xone</a></b>, the Linux driver for Xbox controllers, owned by dlundqvist. I help maintain it: 28 merged changes, and I published version 0.6.0.</p></div>
-      <div><h4 class="label">Also built</h4>
-        <p>MoveUp League (Slack engagement game) · MoveUp Arcade (sports mini-games) · RadarVaga (hiring-experience reviews)</p></div>
+      <section><h2>Skills</h2>
+        <p><b>AI</b>Claude Code, Codex, Cursor, agents, LLM integration, model routing and cost</p>
+        <p><b>Product</b>TypeScript, React, Next.js, Bun, PostgreSQL, Supabase, Rust, Swift, Tauri</p>
+        <p><b>Delivery</b>Cloudflare, Docker, GitHub Actions, Playwright</p>
+        <p><b>People</b>Process mapping, hiring, onboarding, performance, HR systems (HiBob, Personio)</p></section>
+      <section><h2>Education</h2>
+        <p><b>MBA, People Management</b>UNIFOR, 2022</p>
+        <p><b>B.Sc. Psychology</b>UNIFOR, 2019</p></section>
+      <section><h2>Languages</h2>
+        <p>Portuguese (native), English (fluent, former English teacher)</p></section>
+      <a class="qr" href="https://gabrielaguiar.app/en/"><div>{{qr}}</div><p><b>See it working</b>Screens and examples at gabrielaguiar.app</p></a>
     </div>
   </div>
+</section>
 
-  <p class="credit">Linea screens: music and artwork by Josh Woodward (joshwoodward.com), CC BY 4.0, artwork cropped. MoveUp People screen uses anonymized data.</p>
-  <div class="foot" style="padding-top:3mm"><span>Gabriel Aguiar Fernandes</span><span>2 / 2</span></div>
+<section class="page">
+  <div class="work">
+    <article class="p wide" data-box style="--c:#0f46d6;--t:#c5dcff">
+      <img class="shot" style="left:404px;top:40px;width:470px" src="{{img:screens/evuli/schedule:470}}" alt="By Evuli schedule" />
+      <img class="shot" style="left:528px;top:118px;width:230px" src="{{img:screens/evuli/chat:230}}" alt="By Evuli conversation" />
+      <header>{{icon:evuli}}<div>By Evuli<small>Client project, live</small></div></header>
+      <h2><span>One platform for</span><span>the whole network.</span></h2>
+      <p class="say">Runs a network of healthcare clinics: CRM, WhatsApp and Instagram, scheduling, patient records, billing and targets. It replaced spreadsheets and a dozen disconnected tools. The database makes sure each clinic only sees its own data.</p>
+      <p class="num">15 units including HQ, 316 web routes. <a href="https://gabrielaguiar.app/en/work/evuli/">See the project</a></p>
+    </article>
+    <article class="p" data-box style="--c:#b30f58;--t:#ffc4de">
+      <img class="shot" style="left:48px;top:220px;width:420px" src="{{img:screens/moveup-people/home:420}}" alt="MoveUp People home" />
+      <header>{{icon:moveup-people}}<div>MoveUp People<small>Built at MoveUp Media</small></div></header>
+      <h2><span>All of HR in</span><span>one system.</span></h2>
+      <p class="say">From hiring to offboarding, with AI candidate scoring. I worked in HR and used it every day.</p>
+      <p class="num">12+ modules, 644 API routes. <a href="https://gabrielaguiar.app/en/work/moveup-people/">See the project</a></p>
+    </article>
+    <article class="p" data-box style="--c:#0a2c86;--t:#ffd95e">
+      <img class="shot" style="left:32px;top:220px;width:420px" src="{{img:screens/sou-leao/home:420}}" alt="Sou Leão home page" />
+      <header>{{icon:sou-leao}}<div>Sou Leão<small>My own product, live</small></div></header>
+      <h2><span>A newsroom that checks</span><span>before it posts.</span></h2>
+      <p class="say">AI finds the story, writes it, checks the facts and publishes. Fortaleza football news, all day.</p>
+      <p class="num">14 scheduled jobs, live at souleao.com.br. <a href="https://gabrielaguiar.app/en/work/sou-leao/">See the project</a></p>
+    </article>
+    <article class="p" data-box style="--c:#b70000;--t:#ffc9bf">
+      <img class="shot" style="left:48px;top:220px;width:372px" src="{{img:screens/linea/open-wide:372}}" alt="Linea showing synced lyrics" />
+      <header>{{icon:linea}}<div>Linea<small>My own product, open-source rebuild</small></div></header>
+      <h2><span>Lyrics on top</span><span>of everything.</span></h2>
+      <p class="say">Lyrics in sync with what your computer is playing. The first version ran on Mac and Windows.</p>
+      <p class="num">67k lines of Rust in the first version. <a href="https://gabrielaguiar.app/en/work/linea/">See the project</a></p>
+    </article>
+    <article class="p" data-box style="--c:#0b6b35;--t:#b9f5cf">
+      <img class="shot" style="left:32px;top:220px;width:310px" src="{{img:screens/xone/release-en:310}}" alt="Version 0.6.0 of xone" />
+      <header>{{icon:xone}}<div>xone<small>Open source, owned by dlundqvist</small></div></header>
+      <h2><span>Xbox controllers,</span><span>working on Linux.</span></h2>
+      <p class="say">I help maintain the driver. I fix wireless adapter bugs, test on my own hardware and published version 0.6.0.</p>
+      <p class="num">28 of my changes merged. <a href="https://gabrielaguiar.app/en/work/xone/">See the project</a></p>
+    </article>
+  </div>
+  <div class="foot" data-box><p>By Evuli and MoveUp People screens use made-up or anonymized data. Linea songs and artwork (cropped): Josh Woodward (joshwoodward.com), CC BY 4.0.</p><a href="https://gabrielaguiar.app/en/">gabrielaguiar.app</a></div>
 </section>
 </body>
 </html>
