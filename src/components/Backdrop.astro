@@ -1,0 +1,11 @@
+---
+import Mark from './Mark.astro'
+import Shot from './Shot.astro'
+
+/** The large drawing behind each project. */
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+---
+{slug === 'sou-leao' ? <div class="gfx" /> : slug === 'linea' ? <Shot name="screens/linea/artwork" class="gfx" sizes="65vw" /> : <Mark slug={slug} class="gfx" />}

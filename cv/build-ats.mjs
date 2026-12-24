@@ -16,13 +16,13 @@ const link = s => (cv.links[s] ? `<a href="${cv.links[s]}">${esc(s)}</a>` : esc(
 // ---------- PDF (HTML → Chrome) ----------
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${cv.name} - CV</title>
 <style>
-  @page { size: A4; margin: 13mm 16mm; }
-  body { font: 10.3pt/1.42 Arial, Helvetica, sans-serif; color: #000; margin: 0; }
+  @page { size: A4; margin: 10mm 16mm; }
+  body { font: 10pt/1.36 Arial, Helvetica, sans-serif; color: #000; margin: 0; }
   h1 { font-size: 20pt; margin: 0; }
   .title { font-size: 11pt; margin: 2pt 0 4pt; }
   .contact { font-size: 9.8pt; margin: 0; }
   a { color: #000; text-decoration: none; }
-  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .04em; margin: 12pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #000; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .04em; margin: 10pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #000; }
   h3 { font-size: 10.5pt; margin: 7pt 0 0; }
   .meta { margin: 0; font-style: italic; }
   ul { margin: 2pt 0 0; padding-left: 14pt; }

@@ -1,90 +1,76 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
-import { featured, secondary, bySlug } from '../src/content/projects'
+import { about } from '../src/content/about'
+import { bySlug, projects } from '../src/content/projects'
 import { site } from '../src/content/site'
 
-type Any = unknown
-function localizedLeaves(v: Any, path = ''): [string, Any, Any][] {
-  if (v && typeof v === 'object' && !Array.isArray(v)) {
-    const o = v as Record<string, Any>
-    if ('en' in o && 'pt' in o && Object.keys(o).length === 2) return [[path, o.en, o.pt]]
-    return Object.entries(o).flatMap(([k, x]) => localizedLeaves(x, `${path}.${k}`))
-  }
-  if (Array.isArray(v)) return v.flatMap((x, i) => localizedLeaves(x, `${path}[${i}]`))
-  return []
+/** Text shape: same keys, same list sizes, no empty strings. Everything the visitor reads goes through here. */
+function shape(value: unknown, path: string): string[] {
+  if (Array.isArray(value)) return value.flatMap((x, i) => shape(x, `${path}[${i}]`))
+  if (value && typeof value === 'object') return Object.entries(value).flatMap(([k, x]) => shape(x, `${path}.${k}`))
+  if (typeof value === 'string' && !value.trim()) throw new Error(`empty text at ${path}`)
+  return [`${path}:${typeof value}`]
 }
-const nonEmpty = (x: Any): boolean =>
-  Array.isArray(x) ? x.length > 0 && x.every(nonEmpty) : typeof x === 'string' ? x.trim().length > 0 : x != null
+type Pair = { path: string; en: unknown; pt: unknown }
+function pairs(value: unknown, path = ''): Pair[] {
+  if (!value || typeof value !== 'object') return []
+  if (!Array.isArray(value) && 'en' in value && 'pt' in value) return [{ path, en: value.en, pt: value.pt }]
+  return Object.entries(value).flatMap(([k, x]) => pairs(x, `${path}.${k}`))
+}
+/** Texts that exist in one language only, on purpose. */
+const onlyIn: Record<string, string[]> = { '.projects.4.page': ['.note'] }
 
 describe('content', () => {
-  it('has the four featured projects in order', () => {
-    expect(featured.map(p => p.slug)).toEqual(['evuli', 'linea', 'moveup-people', 'sou-leao'])
-  })
-  it('every localized field is filled in both languages with matching shape', () => {
-    const leaves = localizedLeaves({ featured, secondary, site })
-    expect(leaves.length).toBeGreaterThan(50)
-    for (const [path, en, pt] of leaves) {
-      expect(nonEmpty(en), `${path}.en`).toBe(true)
-      expect(nonEmpty(pt), `${path}.pt`).toBe(true)
-      if (Array.isArray(en)) expect((pt as Any[]).length, `${path} length`).toBe(en.length)
-    }
-  })
-  it('slugs are unique and resolvable', () => {
-    const all = [...featured, ...secondary].map(p => p.slug)
-    expect(new Set(all).size).toBe(all.length)
+  it('has the five projects in order', () => {
+    expect(projects.map(p => p.slug)).toEqual(['evuli', 'moveup-people', 'sou-leao', 'linea', 'xone'])
     expect(bySlug('linea')?.name).toBe('Linea')
     expect(bySlug('nope')).toBeUndefined()
   })
-  it('featured projects have 3-4 highlights and metrics, valid palette', () => {
-    for (const p of featured) {
-      expect(p.highlights.en.length).toBeGreaterThanOrEqual(3)
-      expect(p.highlights.en.length).toBeLessThanOrEqual(4)
-      expect(p.metrics.length).toBeGreaterThanOrEqual(3)
-      expect(p.palette.accent).toMatch(/^#[0-9a-f]{6}$/i)
-      expect(p.palette.bg).toMatch(/^#[0-9a-f]{6}$/i)
+  it('says the same things in both languages', () => {
+    const all = pairs({ projects, about, site })
+    expect(all.length).toBeGreaterThan(30)
+    for (const { path, en, pt } of all) {
+      const skip = (s: string) => !(onlyIn[path] ?? []).some(k => s.startsWith(`${k}:`))
+      expect(shape(en, '').filter(skip), path).toEqual(shape(pt, '').filter(skip))
     }
   })
-  it('logos exist in public/', () => {
-    for (const p of featured) expect(existsSync(`public${p.logo}`), p.logo).toBe(true)
+  it('places the steps of every project on full rows', () => {
+    for (const p of projects) {
+      expect(p.columns.length, p.slug).toBe(p.page.en.steps.length)
+      expect(p.columns.reduce((a, b) => a + b, 0) % 12, p.slug).toBe(0)
+    }
   })
-  it('mentions commits only in the hero', () => {
-    const json = JSON.stringify({ featured, secondary, about: site.about, timeline: site.timeline })
-    expect(json.toLowerCase()).not.toMatch(/commits/)
-    expect(JSON.stringify(site.hero).toLowerCase()).toMatch(/commits/)
+  it('gives every link a label', () => {
+    for (const p of projects) {
+      expect(p.page.en.links.length, p.slug).toBe(p.links.length)
+      if (!p.links.length) expect(p.page.en.access, p.slug).toBeTruthy()
+      if (p.code) expect(p.home.en.code, p.slug).toBeTruthy()
+    }
   })
-  it('never ships forbidden sources', () => {
-    const json = JSON.stringify({ featured, secondary })
-    expect(json).not.toMatch(/\.wav|tmp-love|evuli-video-socios|bi-mvp|conta-azul|dofus|footlify/i)
-    // by-evuli visuals come only from its public landing page (byevuli.com.br), never from the logged-in app.
-    expect(bySlug('evuli')?.screens.length).toBeGreaterThan(0)
-    expect(bySlug('evuli')?.screens.every(s => s.src.startsWith('evuli/lp-'))).toBe(true)
-    expect(bySlug('evuli')?.cta?.url).toBe('https://byevuli.com.br')
-    // The closed beta is being wound down. The public repo is a rebuild, not the code shown in the case: the label must say so.
-    expect(bySlug('linea')?.status).toBe('open')
-    expect(bySlug('linea')?.role.en).toMatch(/first version/i)
-    expect(bySlug('linea')?.cta?.url).toBe('https://github.com/gabrielaguiar96/linea')
-    expect(bySlug('linea')?.cta?.label.en).toMatch(/rebuild/i)
-    expect(bySlug('linea')?.cta?.label.pt).toMatch(/reconstrução/i)
-    expect(featured.some(p => p.comingSoon)).toBe(false)
+  it('writes the client name as By Evuli', () => {
+    expect(JSON.stringify({ projects, about, site })).not.toMatch(/by-evuli/i)
   })
-})
-
-describe('linea v6 screens', () => {
-  it('uses localized app captures with CC BY credit', () => {
-    const linea = bySlug('linea')!
-    expect(linea.screens.map(s => s.src)).toEqual(['linea/mode-col', 'linea/instrumental', 'linea/queue', 'linea/search'])
-    expect(linea.screens.every(s => s.localized)).toBe(true)
-    for (const s of linea.screens) for (const l of ['en', 'pt']) expect(existsSync(`src/assets/screens/${s.src}-${l}.webp`), `${s.src}-${l}`).toBe(true)
-    expect(linea.credit?.en).toMatch(/Josh Woodward.*CC BY 4\.0/)
-    expect(linea.credit?.pt).toMatch(/Josh Woodward.*CC BY 4\.0/)
+  it('does not claim the MoveUp systems are in use today', () => {
+    const moveup = JSON.stringify([bySlug('moveup-people'), about])
+    expect(moveup).not.toMatch(/in daily use|internal use|in use at|em uso/i)
   })
-})
-
-describe('linea overlay video', () => {
-  it('ships the attached-mode recording with its CC BY credit', () => {
-    const v = bySlug('linea')!.video!
-    for (const f of [v.mp4, v.webm, v.poster]) expect(existsSync(`public${f}`), f).toBe(true)
-    expect(v.credit.en).toMatch(/Saboteurs.*Josh Woodward.*CC BY 4\.0/)
-    expect(v.credit.pt).toMatch(/Saboteurs.*Josh Woodward.*CC BY 4\.0/)
+  it('describes xone as shared work', () => {
+    const { pt, en } = bySlug('xone')!.page
+    expect(pt.intro).toMatch(/dlundqvist.*ajudo a manter/)
+    expect(en.intro).toMatch(/dlundqvist.*help maintain/)
+  })
+  it('credits the music and artwork in the Linea screens', () => {
+    const { page, home } = bySlug('linea')!
+    for (const l of ['en', 'pt'] as const) {
+      expect(home[l].note).toMatch(/Josh Woodward.*CC&nbsp;BY&nbsp;4\.0/)
+      expect(page[l].note).toMatch(/Josh Woodward.*CC&nbsp;BY&nbsp;4\.0.*Saboteurs.*Josh Woodward.*CC&nbsp;BY&nbsp;4\.0/)
+    }
+    for (const f of ['attached.mp4', 'attached.webm', 'attached-poster.jpg']) expect(existsSync(`public/media/linea/${f}`), f).toBe(true)
+  })
+  it('says the screens with people show made-up or anonymized data', () => {
+    expect(bySlug('evuli')!.page.pt.note).toMatch(/dados fictícios/)
+    expect(bySlug('evuli')!.page.en.note).toMatch(/made-up data/)
+    expect(bySlug('moveup-people')!.page.pt.note).toMatch(/anonimizados/)
+    expect(bySlug('moveup-people')!.page.en.note).toMatch(/anonymized/)
   })
 })

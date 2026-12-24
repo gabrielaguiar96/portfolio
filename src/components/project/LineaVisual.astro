@@ -1,0 +1,53 @@
+---
+import { t, type Lang } from '../../i18n'
+import { linea } from '../../content/projects/linea'
+import { site } from '../../content/site'
+import Icon from '../Icon.astro'
+import Shot from '../Shot.astro'
+
+interface Props {
+  lang: Lang
+  part: 'hero' | 'demo' | number
+}
+const { lang, part } = Astro.props
+const { shotAlt, steps, demo } = linea.page[lang]
+const windows = ['open-wide', 'open-column', 'open-bar']
+---
+{part === 'hero' && (
+  <Fragment>
+    <Shot name="screens/linea/open-wide" alt={shotAlt} class="win" sizes="(max-width: 1040px) 94vw, 59vw" first />
+    <Shot name="screens/linea/open-bar" class="lb" sizes="(max-width: 760px) 78vw, 32vw" first />
+  </Fragment>
+)}
+{part === 0 && <div class="ci"><Shot name="screens/linea/closeup" alt={steps[0].alt} class="sc" sizes="(max-width: 760px) 100vw, 45vw" /></div>}
+{part === 1 && (
+  <div class="ci">
+    {/* Without JavaScript the browser's own controls stay; with it, one big play button. */}
+    <video class="sc" controls preload="none" playsinline poster="/media/linea/attached-poster.jpg" aria-label={steps[1].alt}>
+      <source src="/media/linea/attached.webm" type="video/webm" />
+      <source src="/media/linea/attached.mp4" type="video/mp4" />
+    </video>
+    <button class="ply" type="button" hidden aria-label={t(site.ui.playVideo, lang)}><Icon name="play" /></button>
+  </div>
+)}
+{part === 2 && (
+  <div class="ci cp gl">
+    {['mode-col', 'instrumental', 'queue', 'search'].map((n, i) => (
+      <Shot name={`screens/linea/${n}-${lang}`} alt={i === 0 ? steps[2].alt : ''} sizes="(max-width: 760px) 42vw, 22vw" />
+    ))}
+  </div>
+)}
+{part === 'demo' && (
+  <Fragment>
+    <div class="vs pl" aria-live="polite">
+      <Shot name="screens/linea/artwork" class="bg" sizes="60vw" />
+      {windows.map((n, i) => (
+        <div data-v={i} class:list={['jn', { on: i === 0 }]}>
+          <Shot name={`screens/linea/${n}`} alt={demo.options[i]} class={`j${i}`} sizes="(max-width: 760px) 90vw, 45vw" />
+          <p>{demo.captions[i]}</p>
+        </div>
+      ))}
+    </div>
+    <p class="rs"><small>{demo.note}</small></p>
+  </Fragment>
+)}

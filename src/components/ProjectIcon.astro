@@ -1,0 +1,19 @@
+---
+import Mark from './Mark.astro'
+import Shot from './Shot.astro'
+
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+/** viewBox with room around the mark; projects without one use their own app icon. */
+const marks: Record<string, { color: string; box?: string }> = {
+  evuli: { color: '#2a6cf5', box: '-40 -40 406 406' },
+  'moveup-people': { color: '#e8267f', box: '-14 -26 100 98' },
+  'sou-leao': { color: '#021a47' },
+  linea: { color: '#14171e' },
+  xone: { color: '#17904d', box: '-70 -170 780 800' },
+}
+const { color, box } = marks[slug]
+---
+<span class="ic" style={`background:${color}`}>{box ? <Mark slug={slug} viewBox={box} /> : <Shot name={`marks/${slug}`} />}</span>

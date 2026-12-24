@@ -1,0 +1,21 @@
+---
+import { href, t, type Lang } from '../i18n'
+import { projects } from '../content/projects'
+import { site } from '../content/site'
+import Icon from './Icon.astro'
+
+/** Bar fixed to the top while scrolling. On a project page, `current` is that project. */
+interface Props {
+  lang: Lang
+  current?: string
+}
+const { lang, current } = Astro.props
+const to = (slug: string) => (!current ? `#work-${slug}` : slug === current ? '#top' : href(lang, `work/${slug}`))
+---
+<nav class="bar" aria-label={t(site.ui.jump, lang)}>
+  {projects.map(p => (
+    <a href={to(p.slug)} aria-current={p.slug === current ? 'page' : undefined} style={`--c:${p.color}`}>{p.name}</a>
+  ))}
+  <a class="sbk" href={current ? href(lang) + '#about' : '#about'}>{t(site.ui.nav.about, lang)}</a>
+  <a class="tk" href={site.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+</nav>

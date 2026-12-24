@@ -16,7 +16,7 @@ export const cv = {
     'Portfolio: gabrielaguiar.app': 'https://gabrielaguiar.app',
   },
   summary:
-    'AI builder with seven years in People Operations. Since March 2026 I design, build and run production software with AI coding agents, solo and end to end: a multi-tenant SaaS platform used by 15 healthcare units, a full HRIS used daily at a remote company that grew to 200+ people, and an autonomous AI news site. I\'m also rebuilding Linea, a desktop lyrics app, as open source. I combine business process mapping with stakeholders and hands-on engineering in TypeScript, React, Next.js, PostgreSQL and Rust, plus LLM integration, CI/CD and cloud deployment.',
+    'AI builder with seven years in People Operations. Since March 2026 I design, build and run production software with AI coding agents, solo and end to end: a multi-tenant SaaS platform used by 15 healthcare units, a full HRIS for a remote company that grew to 200+ people, and an autonomous AI news site. I\'m also rebuilding Linea, a desktop lyrics app, as open source, and I help maintain xone, the Linux driver for Xbox controllers. I combine business process mapping with stakeholders and hands-on engineering in TypeScript, React, Next.js, PostgreSQL and Rust, plus LLM integration, CI/CD and cloud deployment.',
   experience: [
     {
       role: 'AI Builder (Independent)',
@@ -25,7 +25,7 @@ export const cv = {
       when: 'Mar 2026 – Present',
       bullets: [
         'Design, build, deploy and maintain production software solo using AI coding agents (Claude Code, Codex, Cursor).',
-        'Deliver by-evuli, a multi-tenant operations platform for a healthcare franchise network (client project, 15 units live).',
+        'Deliver By Evuli, a multi-tenant operations platform for a healthcare franchise network (client project, 15 units live).',
         'Run engineering with automated tests, gated CI/CD, zero-downtime blue/green deployments and encrypted backups.',
       ],
     },
@@ -38,7 +38,7 @@ export const cv = {
         'Owned People Operations end to end (onboarding, offboarding, performance reviews, policies, compliance) through growth from ~50 to 200+ employees and restructuring to ~65.',
         'Designed and built MoveUp People, the company HRIS, while running the function: ATS, onboarding, performance, compensation, learning, org chart and self-service.',
         'Drove AI adoption in HR: AI candidate scoring, CV analysis, job description and candidate communication tools.',
-        'Built internal tools in daily use: Slack-integrated engagement league and an internal newsletter tool.',
+        'Built internal tools: a Slack-integrated engagement league and an internal newsletter tool.',
       ],
     },
     {
@@ -71,7 +71,7 @@ export const cv = {
   ],
   projects: [
     {
-      name: 'by-evuli',
+      name: 'By Evuli',
       meta: 'Multi-tenant SaaS for a healthcare franchise network | Live | byevuli.com.br',
       bullets: [
         'Replaced a spreadsheet CRM and manual daily updates with one WhatsApp-integrated platform covering onboarding, recruitment, CRM, finance and reporting.',
@@ -82,7 +82,7 @@ export const cv = {
     },
     {
       name: 'MoveUp People',
-      meta: 'HRIS / internal People platform | In daily use at MoveUp Media',
+      meta: 'HRIS / internal People platform | Built at MoveUp Media',
       bullets: [
         'Mapped every HR workflow with stakeholders, redesigned it around automation, then built it.',
         'Integrations: Slack, Google, DocuSign, LinkedIn, OpenAI, Gemini. Security: gated production migrations, secret scanning, SQL linting.',
@@ -106,10 +106,17 @@ export const cv = {
         'Open-source rebuild (MIT), adding Linux: github.com/gabrielaguiar96/linea.',
       ],
     },
+    {
+      name: 'xone',
+      meta: 'Linux driver for Xbox controllers | Open source, owned by dlundqvist | Contributor since Nov 2026',
+      bullets: [
+        '28 merged pull requests in C, tested on real hardware; published version 0.6.0. github.com/dlundqvist/xone',
+      ],
+    },
   ],
   skills: [
     ['AI and LLMs', 'Claude Code, Codex, Cursor, GitHub Copilot, AI agents, LLM integration, prompt engineering, model routing, OpenAI, Anthropic, Gemini'],
-    ['Languages and frameworks', 'TypeScript, JavaScript, React, Next.js, Node.js, Bun, Svelte, Rust, Tauri, Swift, SQL'],
+    ['Languages and frameworks', 'TypeScript, JavaScript, React, Next.js, Node.js, Bun, Svelte, Rust, C, Tauri, Swift, SQL'],
     ['Data and backend', 'PostgreSQL, Supabase, Drizzle ORM, REST APIs, Row-Level Security'],
     ['DevOps and quality', 'Cloudflare Workers and Pages, Docker, GitHub Actions, CI/CD, Vitest, Playwright, Git'],
     ['People Operations', 'HRIS (HiBob, Personio), recruitment and ATS, onboarding, performance management, compensation, people analytics'],

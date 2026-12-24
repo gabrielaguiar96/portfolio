@@ -1,0 +1,38 @@
+---
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
+
+/** A picture from src/assets, e.g. name="screens/evuli/results". Serves the original file plus smaller copies. */
+interface Props {
+  name: string
+  alt?: string
+  class?: string
+  style?: string
+  /** How wide the picture is on the page. */
+  sizes?: string
+  /** Set on pictures visible as soon as the page opens. */
+  first?: boolean
+}
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/{screens,me,marks}/**/*.webp', { eager: true })
+const { name, alt = '', class: cls, style, sizes = '(max-width: 760px) 92vw, 60vw', first = false } = Astro.props
+const src = files[`../assets/${name}.webp`]?.default
+if (!src) throw new Error(`No picture named ${name}`)
+
+const small = await Promise.all(
+  [480, 800, 1200, 1700].filter(w => w < src.width * 0.85).map(async w => `${(await getImage({ src, width: w, format: 'webp', quality: 86 })).src} ${w}w`),
+)
+const srcset = small.length ? [...small, `${src.src} ${src.width}w`].join(', ') : undefined
+---
+<img
+  src={src.src}
+  srcset={srcset}
+  sizes={srcset && sizes}
+  width={src.width}
+  height={src.height}
+  alt={alt}
+  class={cls}
+  style={style}
+  loading={first ? 'eager' : 'lazy'}
+  fetchpriority={first ? 'high' : undefined}
+  decoding="async"
+/>

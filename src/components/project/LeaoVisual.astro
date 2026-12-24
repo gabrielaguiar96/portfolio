@@ -1,0 +1,45 @@
+---
+import type { Lang } from '../../i18n'
+import { souLeao } from '../../content/projects/sou-leao'
+import Icon from '../Icon.astro'
+import Shot from '../Shot.astro'
+
+interface Props {
+  lang: Lang
+  part: 'hero' | 'demo' | number
+}
+const { lang, part } = Astro.props
+const { shotAlt, steps, demo } = souLeao.page[lang]
+const shots = ['article', 'next-match', 'match', 'stats']
+/** A sentence that fails stops at the third stage. */
+const stage = (i: number, passes: boolean) => (i < 2 || passes ? 'ok' : i === 2 ? 'x' : 'of')
+---
+{part === 'hero' && (
+  <Fragment>
+    <Shot name="screens/sou-leao/home" alt={shotAlt} class="win" sizes="(max-width: 1040px) 94vw, 59vw" first />
+    <Shot name="screens/sou-leao/home-phone" class="tel" sizes="(max-width: 760px) 30vw, 11vw" first />
+  </Fragment>
+)}
+{typeof part === 'number' && (
+  <div class="ci"><Shot name={`screens/sou-leao/${shots[part]}`} alt={steps[part].alt} class="sc" sizes="(max-width: 760px) 92vw, 56vw" /></div>
+)}
+{part === 'demo' && (
+  <Fragment>
+    <div class="vs" aria-live="polite">
+      {demo.checks.map((c, i) => (
+        <div data-v={i} class:list={['ck', { on: i === 0 }]}>
+          <ol class="tk4">
+            {demo.stages.map((name, k) => {
+              const state = stage(k, c.passes)
+              return <li class={state}>{state === 'ok' ? <Icon name="check" /> : state === 'x' ? <Icon name="cross" /> : <i />}<span>{name}</span></li>
+            })}
+          </ol>
+          <blockquote>“{c.sentence}”</blockquote>
+          <dl><dt>{demo.dataLabel}</dt><dd>{c.data}</dd></dl>
+          <p class:list={['vd', c.passes ? 'ok' : 'x']}><b><Icon name={c.passes ? 'check' : 'cross'} />{c.verdict}</b>{c.reason}</p>
+        </div>
+      ))}
+    </div>
+    <p class="rs"><small>{demo.note}</small></p>
+  </Fragment>
+)}

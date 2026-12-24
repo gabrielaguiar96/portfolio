@@ -1,59 +1,88 @@
 import type { Localized } from '../i18n'
 
-export type Status = 'live' | 'internal' | 'beta' | 'open' | 'prototype'
-export type SceneShape = 'network' | 'waves' | 'orgchart' | 'pitch'
+/** Two lines of a headline, broken by hand. */
+export type Lines = [string, string]
+/** Label/value pairs: `['15', 'units including HQ']`. */
+export type Pair = [string, string]
 
-export type Metric = {
-  value: number
-  suffix?: string
-  label: Localized
-  /** Replaces the number when a count would read as vanity (e.g. "thousands"). */
-  display?: Localized
+export type HomeText = {
+  audience: string
+  /** End of the sentence "I build software for…". */
+  who: Lines
+  line: string
+  title: Lines
+  beforeLabel: string
+  before: string
+  builtLabel: string
+  built: string
+  numbers: Pair[]
+  /** Label of the optional second button (`Project.code`). */
+  code?: string
+  /** May contain HTML (links to credits). */
+  note?: string
 }
 
-export type Palette = { bg: string; accent: string; accent2: string }
-export type Link = { label: Localized; url: string }
-/** `localized` screens exist as `<src>-en` / `<src>-pt`. */
-export type Screen = { src: string; alt: Localized; localized?: boolean; /** Image already has its own window chrome. */ bare?: boolean }
+export type Step = { title: string; text: string; alt?: string }
+/** What every interactive example has; each project adds its own fields. */
+export type DemoBase = { title: Lines; text: string; prompt: string; options: string[]; note: string }
 
-export type ArchNode = { id: string; label: string; x: number; y: number }
-export type Arch = { nodes: ArchNode[]; edges: [string, string][] }
+export type PageText<D, X> = {
+  title: Lines
+  intro: string
+  /** One label for each item of `Project.links`. */
+  links: string[]
+  /** Shown instead of the buttons when there is no public link. */
+  access?: string
+  shotAlt: string
+  facts: Pair[]
+  beforeTitle: string
+  before: string
+  nowTitle: string
+  now: string
+  numbers: Pair[]
+  stepsTitle: string
+  steps: Step[]
+  /** May contain HTML (links to credits). */
+  note?: string
+  demo: DemoBase & D
+  moreTitle: string
+  more: { title: string; text: string }[]
+} & X
 
-export type Project = {
+export type Project<D = object, X = object> = {
   slug: string
   name: string
-  logo: string
-  logoOnDark?: string
-  status: Status
-  period: Localized
-  role: Localized
-  pitch: Localized
-  summary: Localized
-  problem: Localized
-  solution: Localized
-  highlights: Localized<string[]>
-  metrics: Metric[]
-  stack: string[]
-  integrations?: string[]
-  palette: Palette
-  shape: SceneShape
-  /** External CTA. null = no public link yet (landing page coming / internal). */
-  cta: Link | null
-  comingSoon?: boolean
-  screens: Screen[]
-  /** Attribution required by the screens' licence. */
-  credit?: Localized
-  /** Short product recording (served from /public). */
-  video?: { mp4: string; webm: string; poster: string; title: Localized; caption: Localized; credit: Localized }
-  arch: Arch
+  /** Background and light accent of the project's world. */
+  color: string
+  tint: string
+  /** Width of each step, in twelfths of the row. */
+  columns: number[]
+  links: { url: string; github?: boolean }[]
+  code?: string
+  status: Localized
+  home: Localized<HomeText>
+  page: Localized<PageText<D, X>>
 }
 
-export type SecondaryProject = {
-  slug: string
-  name: string
-  status: Status
-  pitch: Localized
-  stack: string[]
-  url?: string
-  accent: string
+export type EvuliDemo = { headers: string[]; blocked: string; results: string[] }
+export type MoveupDemo = { questions: string[]; answers: string[] }
+export type LeaoDemo = { stages: string[]; dataLabel: string; checks: { sentence: string; data: string; passes: boolean; verdict: string; reason: string }[] }
+export type LineaDemo = { captions: string[] }
+export type XoneDemo = { before: string; now: string; change: string; changes: string; fixes: { before: string; beforeText: string; now: string; nowText: string; prs: number[] }[] }
+export type XoneExtra = {
+  tests: { title: string; items: { label: string; tested: boolean }[]; tested: string; notTested: string }
+  mergedTitle: string
+  release: { name: string; date: string; items: string[]; link: string }
+}
+
+export type About = {
+  title: Lines
+  paragraphs: string[]
+  cv: string
+  careerTitle: string
+  photoAlt: string
+  career: { role: string; where: string; note: string }[]
+  alsoTitle: string
+  game: { name: string; status: string; text: string; menuAlt: string; matchAlt: string }
+  also: { name: string; status: string; text: string }[]
 }

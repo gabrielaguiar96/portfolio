@@ -1,0 +1,38 @@
+---
+import { altLang, href, htmlLang, t, type Lang } from '../i18n'
+import { site } from '../content/site'
+import Icon from './Icon.astro'
+import Shot from './Shot.astro'
+
+interface Props {
+  lang: Lang
+  /** Path of this page without the language prefix. Empty on the home page. */
+  path: string
+}
+const { lang, path } = Astro.props
+const home = path === ''
+const to = (hash: string) => (home ? hash : href(lang) + hash)
+const { nav } = site.ui
+---
+<div class="top">
+  <b>
+    {home ? (
+      <Fragment><Shot name="me/avatar" first /><span>{site.shortName}</span></Fragment>
+    ) : (
+      <a href={href(lang)}><Shot name="me/avatar" first /><span>{site.shortName}</span></a>
+    )}
+  </b>
+  <nav aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
+    <a href={to('#work')}>{t(nav.work, lang)}</a>
+    <a href={to('#about')}>{t(nav.about, lang)}</a>
+    <a href={to('#contact')}>{t(nav.contact, lang)}</a>
+    <a class="lang" href={href(altLang(lang), path)} hreflang={htmlLang(altLang(lang))} aria-label={t(site.ui.switchLang, lang)}>
+      <span aria-current={lang === 'pt' ? 'true' : undefined}>PT</span> / <span aria-current={lang === 'en' ? 'true' : undefined}>EN</span>
+    </a>
+    {home && (
+      <button class="pp" type="button" hidden aria-label={t(site.ui.pause, lang)} data-stop={t(site.ui.pause, lang)} data-play={t(site.ui.play, lang)}>
+        <Icon name="rotation" />
+      </button>
+    )}
+  </nav>
+</div>

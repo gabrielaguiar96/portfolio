@@ -1,16 +1,18 @@
 ---
 import { t, type Lang } from '../i18n'
 import { site } from '../content/site'
+import Icon from './Icon.astro'
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang
+}
 const { lang } = Astro.props
 ---
-<footer class="footer wrap">
-  <span>© 2026 {site.name}</span>
-  <span>{t(site.location, lang)}</span>
-  <span>{t(site.ui.footer, lang)}</span>
+<footer class="end" id="contact">
+  <h2>{t(site.ui.closing, lang)}</h2>
+  <div class="act">
+    <a href={`mailto:${site.email}`}>{t(site.ui.talk, lang)}</a>
+    <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a href={site.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a>
+  </div>
 </footer>
-
-<style>
-  .footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px 40px; color: var(--fg-2); font-size: var(--step--1); border-top: 1px solid var(--line); }
-</style>
